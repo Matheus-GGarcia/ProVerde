@@ -3,12 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProVerde | Consultoria Estratégica em Sustentabilidade &amp; Transformação ESG</title>
-  <meta name="description" content="A ProVerde orienta e capacita médias e grandes empresas na integração prática de ESG, revertendo cenários de escassez em vantagem competitiva, Crédito Verde e governança GRI, SASB e ISSB." />
+  <title>IMARA | Nascida para ser forte. Feita para transformar. — Consultoria ESG</title>
+  <meta name="description" content="A IMARA orienta e capacita médias e grandes empresas na integração prática de ESG, revertendo cenários de escassez em vantagem competitiva, Crédito Verde e governança GRI, SASB e ISSB." />
+
+  <!-- Pré-visualização de URL (WhatsApp, LinkedIn, etc.) com a Logo Atual IMARA -->
+  <meta property="og:title" content="IMARA | Nascida para ser forte. Feita para transformar." />
+  <meta property="og:description" content="Consultoria Estratégica em Sustentabilidade & Transformação ESG para médias e grandes empresas." />
+  <meta property="og:image" content="imara.png" />
+
+  <!-- Ícone da URL / Aba do Navegador (Favicon Oficial IMARA) -->
+  <link
+    id="imara-favicon"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235D463C'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23EEDB98' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Crect x='10' y='47' width='44' height='4' rx='2' fill='%239BA063'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Arial Black, sans-serif' font-size='14.5' font-weight='900' letter-spacing='0.4' fill='%23EEDB98'%3EIMARA%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="apple-touch-icon" href="imara.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -19,183 +34,163 @@
             display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
+            imara: {
+              brown: '#5D463C',
+              forest: '#17513A',
+              olive: '#9BA063',
+              cream: '#EEDB98',
+              sand: '#BFAA85',
+            },
             obsidian: {
-              950: '#05090A',
-              900: '#081012',
-              800: '#0A1618',
-              700: '#0F2224',
+              950: '#5D463C',
+              900: '#4E3A31',
+              800: '#5D463C',
+              700: '#6E5449',
             },
             pine: {
-              950: '#081F1C',
-              900: '#0D2B27',
-              800: '#14453E',
-              700: '#1C5E54',
+              950: '#113D2B',
+              900: '#17513A',
+              800: '#21684B',
+              700: '#2D7D5C',
             },
             proverde: {
-              600: '#1C786D',
-              500: '#238576',
-              400: '#32A896',
-              300: '#4CE8D4',
-              200: '#7AF5E5',
+              600: '#17513A',
+              500: '#9BA063',
+              400: '#9BA063',
+              300: '#EEDB98',
+              200: '#F6E8B5',
             },
             silver: {
-              100: '#EBF3F1',
-              200: '#D9E2E7',
-              400: '#9BA8B0',
-              600: '#64727A',
+              100: '#FAF5E9',
+              200: '#EDE2CE',
+              400: '#BFAA85',
+              600: '#8C785A',
             }
           }
         }
       }
     };
+
+    /* Garante a Logo Atual IMARA na barra de URL mesmo se o script.js tentar sobrescrever o favicon */
+    (function lockImaraUrlLogo() {
+      const fallbackSvgIcon =
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235D463C'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23EEDB98' stroke-opacity='0.5' stroke-width='1.5'/%3E%3Crect x='10' y='47' width='44' height='4' rx='2' fill='%239BA063'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Plus Jakarta Sans, Arial Black, sans-serif' font-size='14.5' font-weight='900' fill='%23EEDB98'%3EIMARA%3C/text%3E%3C/svg%3E";
+
+      let resolvedIconHref = fallbackSvgIcon;
+
+      function applyUrlIcon(href) {
+        const icons = document.querySelectorAll("link[rel*='icon']");
+        if (!icons.length) {
+          const link = document.createElement('link');
+          link.rel = 'icon';
+          link.href = href;
+          document.head.appendChild(link);
+          return;
+        }
+        icons.forEach((lnk) => {
+          if (lnk.href !== href) lnk.href = href;
+        });
+      }
+
+      /* Converte a imagem atual (imara.png / imara_2.png) em um ícone quadrado #5D463C nítido na URL */
+      const probe = new Image();
+      probe.crossOrigin = 'anonymous';
+      probe.onload = function () {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 64;
+          c.height = 64;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#5D463C';
+          ctx.beginPath();
+          ctx.roundRect(0, 0, 64, 64, 12);
+          ctx.fill();
+          const ratio = Math.min(58 / probe.width, 58 / probe.height);
+          const w = probe.width * ratio;
+          const h = probe.height * ratio;
+          ctx.drawImage(probe, (64 - w) / 2, (64 - h) / 2, w, h);
+          resolvedIconHref = c.toDataURL('image/png');
+          applyUrlIcon(resolvedIconHref);
+        } catch (e) {
+          applyUrlIcon(fallbackSvgIcon);
+        }
+      };
+      probe.onerror = function () {
+        if (!probe.dataset.alt) {
+          probe.dataset.alt = '1';
+          probe.src = 'imara_2.png';
+        }
+      };
+      probe.src = 'imara.png';
+
+      window.addEventListener('DOMContentLoaded', () => setTimeout(() => applyUrlIcon(resolvedIconHref), 60));
+      window.addEventListener('load', () => setTimeout(() => applyUrlIcon(resolvedIconHref), 180));
+    })();
   </script>
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
-  
 </head>
 <body class="selection:bg-proverde-300 selection:text-obsidian-950">
 
+  <!-- Definições Vetoriais da Identidade IMARA -->
   <svg width="0" height="0" class="absolute pointer-events-none opacity-0" aria-hidden="true">
     <defs>
-      <linearGradient id="pv-crest-silver" x1="12%" y1="18%" x2="94%" y2="76%">
-        <stop offset="0%" stop-color="#C8D3DA" />
-        <stop offset="32%" stop-color="#94A1AA" />
-        <stop offset="68%" stop-color="#647179" />
-        <stop offset="100%" stop-color="#313B41" />
-      </linearGradient>
-
-      <linearGradient id="pv-belly-petrol" x1="28%" y1="42%" x2="96%" y2="66%">
-        <stop offset="0%" stop-color="#042325" />
-        <stop offset="35%" stop-color="#073D40" />
-        <stop offset="72%" stop-color="#127D80" />
-        <stop offset="93%" stop-color="#22B9B7" />
-        <stop offset="100%" stop-color="#2AE0DA" />
-      </linearGradient>
-
-      <linearGradient id="pv-upper-emerald" x1="10%" y1="94%" x2="94%" y2="10%">
-        <stop offset="0%" stop-color="#14493F" />
-        <stop offset="34%" stop-color="#247869" />
-        <stop offset="66%" stop-color="#37AD99" />
-        <stop offset="88%" stop-color="#55EBDA" />
-        <stop offset="100%" stop-color="#7CFFF0" />
-      </linearGradient>
-
-      <radialGradient id="pv-apex-glow" cx="89%" cy="11%" r="36%">
-        <stop offset="0%" stop-color="#8FFFF2" stop-opacity="0.65" />
-        <stop offset="55%" stop-color="#4CE8D4" stop-opacity="0.18" />
-        <stop offset="100%" stop-color="#4CE8D4" stop-opacity="0" />
-      </radialGradient>
-
-      <linearGradient id="pv-bottom-pine" x1="12%" y1="58%" x2="92%" y2="48%">
-        <stop offset="0%" stop-color="#236658" />
-        <stop offset="36%" stop-color="#4CA893" />
-        <stop offset="72%" stop-color="#246E5F" />
-        <stop offset="100%" stop-color="#0F362E" />
-      </linearGradient>
-
-      <linearGradient id="pv-text-pro" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#FFFFFF" />
-        <stop offset="56%" stop-color="#D9E2E7" />
-        <stop offset="100%" stop-color="#96A3AB" />
-      </linearGradient>
-
-      <linearGradient id="pv-text-verde" x1="0%" y1="10%" x2="100%" y2="90%">
-        <stop offset="0%" stop-color="#57E2CC" />
-        <stop offset="52%" stop-color="#32A896" />
-        <stop offset="100%" stop-color="#1C786D" />
-      </linearGradient>
-
-      <filter id="pv-3d-relief" x="-18%" y="-18%" width="136%" height="136%">
-        <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#020506" flood-opacity="0.65" />
-        <feDropShadow dx="3" dy="-2" stdDeviation="5" flood-color="#4CE8D4" flood-opacity="0.22" />
+      <filter id="imara-stamped-edge" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
       </filter>
 
-      <g id="proverde-emblem-3d">
-        <circle cx="152" cy="48" r="54" fill="url(#pv-apex-glow)" />
-
-        <g class="pv-blade-top" filter="url(#pv-3d-relief)">
-          <path
-            d="M 46 98 C 52 56, 90 36, 134 35 C 152 35, 164 30, 172 22 C 156 44, 132 53, 102 58 C 74 63, 56 76, 46 98 Z"
-            fill="url(#pv-crest-silver)"
-          />
-          <path
-            d="M 47 95 C 54 57, 90 37, 134 36 C 151 36, 163 31, 171 23"
-            fill="none"
-            stroke="#DCE5EA"
-            stroke-opacity="0.62"
-            stroke-width="1.25"
-            stroke-linecap="round"
-          />
+      <!-- Logo Horizontal Vetorial Fiel à imagem anexada -->
+      <g id="imara-logo-complete">
+        <rect x="0" y="0" width="580" height="185" rx="18" fill="#5D463C" />
+        <g fill="#E3D5BF" filter="url(#imara-stamped-edge)">
+          <rect x="46" y="24" width="54" height="20" rx="5" />
+          <rect x="62" y="38" width="22" height="78" rx="3" />
+          <rect x="46" y="110" width="54" height="20" rx="5" />
+          <path d="M 118 124 L 118 33 Q 118 24 128 31 L 169 74 L 210 31 Q 220 24 220 33 L 220 124 Q 220 130 213 130 L 202 130 Q 196 130 196 124 L 196 68 L 174 92 Q 169 97 164 92 L 142 68 L 142 124 Q 142 130 136 130 L 125 130 Q 118 130 118 124 Z" />
+          <path fill-rule="evenodd" d="M 274 28 Q 281 21 288 28 L 328 122 Q 331 130 322 130 L 308 130 Q 302 130 299 123 L 293 108 L 269 108 L 263 123 Q 260 130 254 130 L 240 130 Q 231 130 234 122 Z M 281 56 L 273 87 L 289 87 Z" />
+          <path fill-rule="evenodd" d="M 346 33 Q 346 25 354 25 L 393 25 C 416 25 428 38 428 58 C 428 73 419 84 405 89 L 427 121 Q 432 130 422 130 L 408 130 Q 402 130 398 123 L 380 92 L 369 92 L 369 123 Q 369 130 362 130 L 353 130 Q 346 130 346 123 Z M 369 46 L 369 72 L 391 72 C 400 72 404 66 404 59 C 404 52 400 46 391 46 Z" />
+          <path fill-rule="evenodd" d="M 481 28 Q 488 21 495 28 L 535 122 Q 538 130 529 130 L 515 130 Q 509 130 506 123 L 500 108 L 476 108 L 470 123 Q 467 130 461 130 L 447 130 Q 438 130 441 122 Z M 488 56 L 480 87 L 496 87 Z" />
         </g>
-
-        <g class="pv-blade-mid" filter="url(#pv-3d-relief)">
-          <path
-            d="M 54 134 C 72 112, 132 62, 178 18 C 178 66, 166 108, 140 125 C 114 141, 80 138, 54 134 Z"
-            fill="url(#pv-belly-petrol)"
-          />
-          <path
-            d="M 178 18 C 178 66, 166 108, 140 125 C 122 136, 98 138, 74 136"
-            fill="none"
-            stroke="#4BF2E6"
-            stroke-opacity="0.48"
-            stroke-width="1.2"
-            stroke-linecap="round"
-          />
-
-          <path
-            d="M 28 174 C 33 122, 62 79, 108 67 C 142 58, 164 42, 178 18 C 160 58, 132 90, 92 112 C 58 130, 38 148, 28 174 Z"
-            fill="url(#pv-upper-emerald)"
-          />
-          <path
-            d="M 34 162 C 48 138, 82 118, 118 95 C 148 74, 165 46, 178 18"
-            fill="none"
-            stroke="#82FFF1"
-            stroke-opacity="0.52"
-            stroke-width="1.35"
-            stroke-linecap="round"
-          />
-        </g>
-
-        <g class="pv-blade-bot" filter="url(#pv-3d-relief)">
-          <path
-            d="M 32 185 C 44 155, 72 146, 108 145 C 134 144, 152 135, 164 118 C 153 151, 126 169, 92 168 C 62 167, 44 172, 32 185 Z"
-            fill="url(#pv-bottom-pine)"
-          />
-          <path
-            d="M 34 182 C 46 155, 73 146, 108 145 C 134 144, 151 135, 163 119"
-            fill="none"
-            stroke="#6FD4BE"
-            stroke-opacity="0.45"
-            stroke-width="1.15"
-            stroke-linecap="round"
-          />
-        </g>
+        <text
+          x="291"
+          y="167"
+          text-anchor="middle"
+          font-family="'Plus Jakarta Sans', 'Inter', sans-serif"
+          font-size="18.2"
+          font-weight="500"
+          letter-spacing="1.15"
+          fill="#E3D5BF"
+        >
+          NASCIDA PARA SER FORTE. FEITA PARA TRANSFORMAR.
+        </text>
       </g>
 
-     
-      <g id="proverde-logo-complete">
-        <use href="#proverde-emblem-3d" x="0" y="0" width="200" height="200" />
-        <text
-          x="212"
-          y="136"
-          font-family="'Plus Jakarta Sans', 'Inter', sans-serif"
-          font-size="106"
-          font-weight="700"
-          letter-spacing="-3.2"
-          filter="url(#pv-3d-relief)"
-        >
-          <tspan fill="url(#pv-text-pro)">Pro</tspan><tspan fill="url(#pv-text-verde)">Verde</tspan>
-        </text>
+      <!-- Selo Autossuficiente IMARA (sem referências externas para funcionar mesmo serializado pelo script.js) -->
+      <g id="imara-emblem-mark">
+        <rect x="14" y="14" width="172" height="172" rx="44" fill="#5D463C" stroke="#EEDB98" stroke-opacity="0.55" stroke-width="4" />
+        <circle cx="100" cy="100" r="68" fill="#17513A" opacity="0.65" />
+        <path d="M 44 138 C 54 86, 94 52, 154 46 C 140 92, 108 126, 44 138 Z" fill="#9BA063" opacity="0.45" />
+        <rect x="68" y="48" width="64" height="20" rx="6" fill="#EEDB98" />
+        <rect x="87" y="64" width="26" height="72" rx="4" fill="#EEDB98" />
+        <rect x="68" y="132" width="64" height="20" rx="6" fill="#EEDB98" />
+      </g>
+
+      <g id="proverde-emblem-3d">
+        <rect x="14" y="14" width="172" height="172" rx="44" fill="#5D463C" stroke="#EEDB98" stroke-opacity="0.55" stroke-width="4" />
+        <circle cx="100" cy="100" r="68" fill="#17513A" opacity="0.65" />
+        <path d="M 44 138 C 54 86, 94 52, 154 46 C 140 92, 108 126, 44 138 Z" fill="#9BA063" opacity="0.45" />
+        <rect x="68" y="48" width="64" height="20" rx="6" fill="#EEDB98" />
+        <rect x="87" y="64" width="26" height="72" rx="4" fill="#EEDB98" />
+        <rect x="68" y="132" width="64" height="20" rx="6" fill="#EEDB98" />
       </g>
     </defs>
   </svg>
 
-
-  <div class="bg-obsidian-950 text-silver-200 border-b border-proverde-300/15 text-xs relative z-50">
+  <!-- Barra Executiva Superior -->
+  <div class="bg-pv-topbar text-silver-200 border-b border-proverde-300/20 text-xs relative z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[40px] py-1.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Indicador Pulsante Ao Vivo -->
       <div class="flex items-center gap-2.5">
         <span class="relative flex h-2.5 w-2.5 shrink-0">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-proverde-300 opacity-75"></span>
@@ -206,21 +201,20 @@
         </span>
       </div>
 
-      
       <div class="flex items-center gap-3 sm:gap-5 ml-auto">
         <a href="#simulador" class="hidden sm:inline-flex items-center gap-1.5 text-proverde-300 hover:text-proverde-200 font-semibold transition-colors">
           <i data-lucide="gauge" class="w-3.5 h-3.5"></i>
           <span>Simulador de Maturidade ESG</span>
         </a>
 
-        <span class="hidden sm:inline-block h-3.5 w-px bg-white/15"></span>
+        <span class="hidden sm:inline-block h-3.5 w-px bg-proverde-300/25"></span>
 
         <button
           type="button"
           onclick="openSolutionModal(3)"
-          class="hidden md:inline-flex items-center gap-1.5 text-silver-400 hover:text-white transition-colors"
+          class="hidden md:inline-flex items-center gap-1.5 text-silver-200/85 hover:text-proverde-300 transition-colors"
         >
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-proverde-400"></i>
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-proverde-300"></i>
           <span>GRI · SASB · ISSB</span>
         </button>
 
@@ -228,7 +222,7 @@
           type="button"
           id="contrast-toggle-btn"
           onclick="toggleHighContrast()"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-silver-200 transition-colors"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-proverde-300/30 text-[11px] text-silver-100 transition-colors"
           aria-pressed="false"
           title="Alternar modo de alto contraste"
         >
@@ -239,33 +233,31 @@
     </div>
   </div>
 
-  <header id="main-navbar" class="sticky top-0 z-40 bg-obsidian-950/85 backdrop-blur-xl border-b border-proverde-300/20 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-[86px] flex items-center justify-between gap-4 relative">
+  <!-- Cabeçalho Principal com Gradiente Integrado à Logo IMARA -->
+  <header id="main-navbar" class="sticky top-0 z-40 bg-pv-navbar backdrop-blur-xl border-b border-proverde-300/25 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-[88px] flex items-center justify-between gap-4 relative">
 
-      <a href="#inicio" class="pv-brand-lockup inline-flex items-center gap-2.5 sm:gap-3 focus:outline-none group shrink-0" aria-label="ProVerde — Página Inicial">
-        <svg class="h-[38px] w-[38px] sm:h-[48px] sm:w-[48px] shrink-0 overflow-visible" viewBox="0 0 200 200" role="img" aria-label="Emblema 3D Oficial ProVerde">
-          <use href="#proverde-emblem-3d"></use>
+      <a href="#inicio" class="pv-brand-lockup inline-flex items-center focus:outline-none group shrink-0" aria-label="IMARA — Página Inicial">
+        <img
+          src="imara.png"
+          alt="IMARA — Nascida para ser forte. Feita para transformar."
+          class="imara-logo-img h-12 sm:h-14 w-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
+          onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
+        />
+        <svg class="hidden h-12 sm:h-14 w-auto overflow-visible" viewBox="0 0 580 185" role="img" aria-label="IMARA — Nascida para ser forte. Feita para transformar.">
+          <use href="#imara-logo-complete"></use>
         </svg>
-        <div class="flex flex-col justify-center">
-          <span class="font-display text-[24px] sm:text-[30px] font-bold tracking-[-0.035em] leading-none flex items-center select-none">
-            <span class="pv-wordmark-pro">Pro</span><span class="pv-wordmark-verde">Verde</span>
-          </span>
-          <span class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-silver-400 font-semibold mt-1 group-hover:text-proverde-300 transition-colors">
-            Consultoria &amp; Transformação ESG
-          </span>
-        </div>
       </a>
 
       <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2 relative py-2" aria-label="Navegação Principal">
-        <!-- Barra Luminosa Deslizante -->
-        <span id="nav-active-indicator" class="pointer-events-none absolute bottom-0 h-[2.5px] rounded-full bg-gradient-to-r from-proverde-400 via-proverde-300 to-silver-100 shadow-[0_0_12px_#4CE8D4] opacity-100" style="left: 12px; width: 52px;"></span>
+        <span id="nav-active-indicator" class="pointer-events-none absolute bottom-0 h-[2.5px] rounded-full bg-gradient-to-r from-[#9BA063] via-[#EEDB98] to-[#BFAA85] shadow-[0_0_12px_#EEDB98] opacity-100" style="left: 12px; width: 52px;"></span>
 
-        <a href="#inicio" data-nav-target="inicio" class="nav-item px-3.5 py-2 text-sm font-medium text-white hover:text-proverde-300 transition-colors">
+        <a href="#inicio" data-nav-target="inicio" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-100 hover:text-proverde-300 transition-colors">
           Início
         </a>
 
         <a href="#a-proverde" data-nav-target="a-proverde" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors">
-          A ProVerde
+          A IMARA
         </a>
 
         <div class="mega-dropdown-trigger relative" id="solucoes-dropdown-wrap">
@@ -282,55 +274,59 @@
 
           <div class="mega-dropdown-panel absolute left-1/2 -translate-x-1/2 top-full pt-4 w-[680px] z-50">
             <div class="pv-gradient-card-dark rounded-3xl p-6 backdrop-blur-2xl grid grid-cols-12 gap-5">
-              <!-- Lista dos 4 Pilares -->
               <div class="col-span-8 grid grid-cols-2 gap-3">
-                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(0)" class="text-left p-3.5 rounded-2xl bg-white/[0.03] hover:bg-proverde-500/15 border border-white/5 hover:border-proverde-300/35 transition-all group">
+                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(0)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
                   <div class="flex items-center justify-between mb-1.5">
                     <span class="text-xs font-display font-extrabold text-proverde-300">01 · CRISE &amp; ESCASSEZ</span>
                     <i data-lucide="zap" class="w-4 h-4 text-proverde-300"></i>
                   </div>
                   <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Diagnóstico Rápido ESG</p>
-                  <p class="text-[11px] text-silver-400 mt-1 leading-snug">Metodologia própria para reverter vulnerabilidades em 15 dias.</p>
+                  <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Metodologia própria para reverter vulnerabilidades em 15 dias.</p>
                 </button>
 
-                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(1)" class="text-left p-3.5 rounded-2xl bg-white/[0.03] hover:bg-proverde-500/15 border border-white/5 hover:border-proverde-300/35 transition-all group">
+                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(1)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
                   <div class="flex items-center justify-between mb-1.5">
                     <span class="text-xs font-display font-extrabold text-proverde-300">02 · HANDS-ON B2B</span>
                     <i data-lucide="sliders-horizontal" class="w-4 h-4 text-proverde-300"></i>
                   </div>
                   <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Adequação Financeira &amp; Operacional</p>
-                  <p class="text-[11px] text-silver-400 mt-1 leading-snug">Projetos viáveis calibrados para médias e grandes empresas.</p>
+                  <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Projetos viáveis calibrados para médias e grandes empresas.</p>
                 </button>
 
-                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(2)" class="text-left p-3.5 rounded-2xl bg-white/[0.03] hover:bg-proverde-500/15 border border-white/5 hover:border-proverde-300/35 transition-all group">
+                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(2)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
                   <div class="flex items-center justify-between mb-1.5">
                     <span class="text-xs font-display font-extrabold text-proverde-300">03 · CAPITAL VERDE</span>
                     <i data-lucide="landmark" class="w-4 h-4 text-proverde-300"></i>
                   </div>
                   <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Desbloqueio de Crédito Verde</p>
-                  <p class="text-[11px] text-silver-400 mt-1 leading-snug">Dossiês e KPIs auditáveis exigidos por bancos e investidores.</p>
+                  <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Dossiês e KPIs auditáveis exigidos por bancos e investidores.</p>
                 </button>
 
-                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(3)" class="text-left p-3.5 rounded-2xl bg-white/[0.03] hover:bg-proverde-500/15 border border-white/5 hover:border-proverde-300/35 transition-all group">
+                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(3)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
                   <div class="flex items-center justify-between mb-1.5">
                     <span class="text-xs font-display font-extrabold text-proverde-300">04 · COMPLIANCE</span>
                     <i data-lucide="file-check-2" class="w-4 h-4 text-proverde-300"></i>
                   </div>
                   <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Frameworks GRI, SASB &amp; ISSB</p>
-                  <p class="text-[11px] text-silver-400 mt-1 leading-snug">Relatórios transparentes contra riscos de greenwashing.</p>
+                  <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Relatórios transparentes contra riscos de greenwashing.</p>
                 </button>
               </div>
 
-              <!-- Card Destaque Lateral com o Emblema Oficial 3D -->
-              <div class="col-span-4 rounded-2xl p-4 bg-gradient-to-br from-pine-800/80 via-pine-900/90 to-obsidian-950 border border-proverde-300/30 flex flex-col justify-between">
+              <div class="col-span-4 rounded-2xl p-4 bg-[#5D463C] border border-proverde-300/35 flex flex-col justify-between shadow-inner">
                 <div class="space-y-2.5">
-                  <svg class="w-12 h-12" viewBox="0 0 200 200" aria-hidden="true">
-                    <use href="#proverde-emblem-3d"></use>
+                  <img
+                    src="imara.png"
+                    alt="IMARA"
+                    class="h-9 w-auto object-contain rounded"
+                    onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
+                  />
+                  <svg class="hidden h-9 w-auto" viewBox="0 0 580 185" aria-hidden="true">
+                    <use href="#imara-logo-complete"></use>
                   </svg>
                   <p class="font-display font-bold text-sm text-white leading-snug">Descubra seu Índice de Resiliência ESG</p>
-                  <p class="text-[11px] text-silver-200/80 leading-relaxed">Simule em 60 segundos a prontidão da sua operação para regulação e linhas verdes.</p>
+                  <p class="text-[11px] text-silver-200/90 leading-relaxed">Simule em 60 segundos a prontidão da sua operação para regulação e linhas verdes.</p>
                 </div>
-                <a href="#simulador" onclick="closeMegaDropdown()" class="mt-3 inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-proverde-300 text-obsidian-950 font-display font-bold text-xs hover:brightness-105 transition-all">
+                <a href="#simulador" onclick="closeMegaDropdown()" class="mt-3 inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#EEDB98] to-[#9BA063] text-[#17513A] font-display font-extrabold text-xs hover:brightness-105 transition-all">
                   <span>Abrir Simulador</span>
                   <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </a>
@@ -345,7 +341,7 @@
 
         <a href="#simulador" data-nav-target="simulador" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors inline-flex items-center gap-1.5">
           <span>Simulador</span>
-          <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-proverde-500/25 text-proverde-300 border border-proverde-300/35">60s</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-white/10 text-proverde-300 border border-proverde-300/45">60s</span>
         </a>
 
         <a href="#contato" data-nav-target="contato" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors">
@@ -353,7 +349,6 @@
         </a>
       </nav>
 
-      <!-- CTA Destacado "Diagnóstico Rápido" + Botão Mobile -->
       <div class="flex items-center gap-3">
         <a href="#contato" class="hidden sm:inline-flex btn-pv-primary pl-5 pr-2 py-2 text-xs xl:text-sm">
           <span>Diagnóstico Rápido</span>
@@ -366,7 +361,7 @@
           type="button"
           id="mobile-drawer-btn"
           onclick="toggleMobileDrawer()"
-          class="lg:hidden p-2.5 rounded-2xl bg-pine-900/70 hover:bg-pine-800 text-white border border-proverde-300/30 transition-colors"
+          class="lg:hidden p-2.5 rounded-2xl bg-pine-900/85 hover:bg-pine-800 text-white border border-proverde-300/35 transition-colors"
           aria-label="Abrir menu principal"
           aria-expanded="false"
         >
@@ -375,24 +370,27 @@
       </div>
     </div>
 
-    <!-- Menu Mobile Responsivo com Logótipo Oficial Completo -->
-    <div id="mobile-drawer" class="hidden lg:hidden bg-obsidian-950/98 backdrop-blur-2xl border-t border-proverde-300/20 px-4 pt-5 pb-7 space-y-3 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 mb-2 border-b border-white/10">
-        <div class="flex items-center gap-2.5">
-          <svg class="w-9 h-9" viewBox="0 0 200 200" aria-hidden="true"><use href="#proverde-emblem-3d"></use></svg>
-          <span class="font-display text-lg font-bold tracking-tight">
-            <span class="pv-wordmark-pro">Pro</span><span class="pv-wordmark-verde">Verde</span>
-          </span>
+    <!-- Menu Mobile Responsivo -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-[#5D463C] backdrop-blur-2xl border-t border-proverde-300/25 px-4 pt-5 pb-7 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-2 border-b border-proverde-300/20">
+        <div class="flex items-center">
+          <img
+            src="imara.png"
+            alt="IMARA"
+            class="h-10 w-auto object-contain rounded"
+            onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
+          />
+          <svg class="hidden h-10 w-auto" viewBox="0 0 580 185" aria-hidden="true"><use href="#imara-logo-complete"></use></svg>
         </div>
-        <span class="text-[11px] font-semibold text-proverde-300 px-2.5 py-1 rounded-full bg-pine-900 border border-proverde-300/25">Portal B2B</span>
+        <span class="text-[11px] font-semibold text-proverde-300 px-2.5 py-1 rounded-full bg-pine-900 border border-proverde-300/30">Portal B2B</span>
       </div>
 
       <a href="#inicio" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-white hover:bg-pine-900/70 font-medium">Início</a>
-      <a href="#a-proverde" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">A ProVerde (Missão, Visão &amp; Valores)</a>
+      <a href="#a-proverde" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">A IMARA (Missão, Visão &amp; Valores)</a>
       <a href="#solucoes" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">Soluções &amp; Metodologia Hands-On (01–04)</a>
       <a href="#compromissos" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">Compromissos &amp; Diferenciais E·S·G</a>
-      <a href="#simulador" onclick="closeMobileDrawer()" class="block px-4 py-3 rounded-xl bg-pine-900/80 border border-proverde-300/35 text-proverde-300 font-display font-bold">Simulador Interativo de Maturidade ESG →</a>
-      <a href="#contato" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">Contacto Executivo</a>
+      <a href="#simulador" onclick="closeMobileDrawer()" class="block px-4 py-3 rounded-xl bg-pine-900/85 border border-proverde-300/40 text-proverde-300 font-display font-bold">Simulador Interativo de Maturidade ESG →</a>
+      <a href="#contato" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">Contato Executivo</a>
 
       <div class="pt-3">
         <a href="#contato" onclick="closeMobileDrawer()" class="btn-pv-primary w-full justify-between pl-5 pr-2.5 py-3 text-sm">
@@ -404,53 +402,46 @@
   </header>
 
   <!-- ==========================================================================
-       2. HERO FULL-SCREEN DINÂMICO (CARROSSEL SUZANO + VITRINE 3D DO EMBLEMA)
+       2. HERO FULL-SCREEN COM GRADIENTE ORGÂNICO REFINADO IMARA
        ========================================================================== -->
   <section id="inicio" class="relative bg-pv-hero-aurora text-white min-h-[90vh] flex flex-col justify-between overflow-hidden">
-    <!-- Canvas Interativo de Ondas Orgânicas & Partículas Bioluminescentes ProVerde -->
-    <canvas id="hero-aurora-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
+    <canvas id="hero-aurora-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
-    <!-- Malha Geométrica Sutil de Precisão Executiva -->
-    <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image: linear-gradient(to right, #4CE8D4 1px, transparent 1px), linear-gradient(to bottom, #4CE8D4 1px, transparent 1px); background-size: 64px 64px;"></div>
+    <!-- Malha Geométrica Sutil em Creme Dourado (#EEDB98) -->
+    <div class="pointer-events-none absolute inset-0 opacity-[0.055]" style="background-image: linear-gradient(to right, #EEDB98 1px, transparent 1px), linear-gradient(to bottom, #EEDB98 1px, transparent 1px); background-size: 64px 64px;"></div>
 
-    <!-- Conteúdo Principal em Duas Colunas -->
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 w-full flex-1 flex items-center">
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
 
-        <!-- COLUNA ESQUERDA: Carrossel de 3 Cenários Estratégicos -->
+        <!-- COLUNA ESQUERDA -->
         <div class="lg:col-span-7 space-y-6">
-          <!-- Tag Luminosa do Cenário Ativo -->
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pine-900/75 border border-proverde-300/35 backdrop-blur-md shadow-lg">
-            <svg class="w-5 h-5 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#proverde-emblem-3d"></use></svg>
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.08] border border-proverde-300/45 backdrop-blur-md shadow-lg">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#imara-emblem-mark"></use></svg>
             <span id="hero-tag" class="text-[11px] sm:text-xs font-display font-bold uppercase tracking-[0.14em] text-proverde-300">
-              CENÁRIO 01 · METODOLOGIA PRÓPRIA HANDS-ON
+              IMARA · NASCIDA PARA SER FORTE. FEITA PARA TRANSFORMAR.
             </span>
           </div>
 
-          <!-- Título Principal de Alto Impacto -->
           <h1 id="hero-heading" class="font-display text-3xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight leading-[1.09] text-white transition-opacity duration-300">
             Revertemos cenários de escassez em <span class="text-grad-turquoise-silver">vantagem competitiva e crescimento seguro</span>
           </h1>
 
-          <!-- Subtítulo Executivo -->
-          <p id="hero-description" class="text-base sm:text-lg text-silver-200/90 max-w-2xl leading-relaxed transition-opacity duration-300">
+          <p id="hero-description" class="text-base sm:text-lg text-silver-100/90 max-w-2xl leading-relaxed transition-opacity duration-300">
             Orientamos e capacitamos empresas de médio e grande porte na integração prática de ESG — adequando a estratégia à sua realidade financeira e operacional sem soluções meramente teóricas.
           </p>
 
-          <!-- Destaques Rápidos em Pílulas -->
           <div id="hero-pills" class="flex flex-wrap gap-2.5 pt-1">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/10 text-silver-100">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] border border-proverde-300/30 text-silver-100 backdrop-blur-sm">
               <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-proverde-300"></i> Diagnóstico Rápido de Crise ESG
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/10 text-silver-100">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] border border-proverde-300/30 text-silver-100 backdrop-blur-sm">
               <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-proverde-300"></i> Combate rigoroso ao Greenwashing
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/10 text-silver-100">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] border border-proverde-300/30 text-silver-100 backdrop-blur-sm">
               <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-proverde-300"></i> Valor 360º para Acionistas
             </span>
           </div>
 
-          <!-- 2 Botões de Ação -->
           <div class="pt-3 flex flex-wrap items-center gap-4">
             <a id="hero-btn-primary" href="#simulador" class="btn-pv-primary pl-6 pr-2.5 py-3 text-sm sm:text-base">
               <span id="hero-btn-primary-label">Simular Maturidade ESG</span>
@@ -463,8 +454,8 @@
             </a>
           </div>
 
-          <!-- Controles Inferiores Estilo Suzano: 3 Barras de Progresso Temporizadas -->
-          <div class="pt-6 border-t border-white/10">
+          <!-- Barras de Progresso Temporizadas -->
+          <div class="pt-6 border-t border-proverde-300/20">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="grid grid-cols-3 gap-3 sm:gap-5 flex-1">
                 <button type="button" onclick="selectHeroSlide(0)" class="text-left group focus:outline-none">
@@ -472,39 +463,38 @@
                     <span id="hero-idx-0" class="font-display font-extrabold text-proverde-300">01.</span>
                     <span id="hero-lbl-0" class="text-white font-medium truncate text-[11px] sm:text-xs">Resiliência &amp; Virada ESG</span>
                   </div>
-                  <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                    <div id="hero-prog-0" class="h-full rounded-full bg-gradient-to-r from-proverde-400 to-proverde-300 transition-all duration-75" style="width: 0%"></div>
+                  <div class="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
+                    <div id="hero-prog-0" class="h-full rounded-full bg-gradient-to-r from-[#9BA063] to-[#EEDB98] transition-all duration-75" style="width: 0%"></div>
                   </div>
                 </button>
 
                 <button type="button" onclick="selectHeroSlide(1)" class="text-left group focus:outline-none">
                   <div class="flex items-center gap-2 text-xs mb-2">
                     <span id="hero-idx-1" class="font-display font-extrabold text-silver-400">02.</span>
-                    <span id="hero-lbl-1" class="text-silver-400 group-hover:text-white font-medium truncate text-[11px] sm:text-xs">Crédito Verde &amp; Capital</span>
+                    <span id="hero-lbl-1" class="text-silver-200/80 group-hover:text-white font-medium truncate text-[11px] sm:text-xs">Crédito Verde &amp; Capital</span>
                   </div>
-                  <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                    <div id="hero-prog-1" class="h-full rounded-full bg-gradient-to-r from-proverde-400 to-proverde-300 transition-all duration-75" style="width: 0%"></div>
+                  <div class="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
+                    <div id="hero-prog-1" class="h-full rounded-full bg-gradient-to-r from-[#9BA063] to-[#EEDB98] transition-all duration-75" style="width: 0%"></div>
                   </div>
                 </button>
 
                 <button type="button" onclick="selectHeroSlide(2)" class="text-left group focus:outline-none">
                   <div class="flex items-center gap-2 text-xs mb-2">
                     <span id="hero-idx-2" class="font-display font-extrabold text-silver-400">03.</span>
-                    <span id="hero-lbl-2" class="text-silver-400 group-hover:text-white font-medium truncate text-[11px] sm:text-xs">Governança Anti-Greenwashing</span>
+                    <span id="hero-lbl-2" class="text-silver-200/80 group-hover:text-white font-medium truncate text-[11px] sm:text-xs">Governança Anti-Greenwashing</span>
                   </div>
-                  <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                    <div id="hero-prog-2" class="h-full rounded-full bg-gradient-to-r from-proverde-400 to-proverde-300 transition-all duration-75" style="width: 0%"></div>
+                  <div class="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
+                    <div id="hero-prog-2" class="h-full rounded-full bg-gradient-to-r from-[#9BA063] to-[#EEDB98] transition-all duration-75" style="width: 0%"></div>
                   </div>
                 </button>
               </div>
 
-              <!-- Controles Play/Pause + Setas -->
               <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
                 <button
                   type="button"
                   id="hero-playpause-btn"
                   onclick="toggleHeroPlayback()"
-                  class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-silver-200 hover:text-white transition-colors"
+                  class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-proverde-300/30 flex items-center justify-center text-silver-100 hover:text-white transition-colors"
                   aria-label="Pausar ou reproduzir carrossel"
                 >
                   <i data-lucide="pause" class="w-4 h-4"></i>
@@ -512,7 +502,7 @@
                 <button
                   type="button"
                   onclick="stepHeroSlide(-1)"
-                  class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-silver-200 hover:text-white transition-colors"
+                  class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-proverde-300/30 flex items-center justify-center text-silver-100 hover:text-white transition-colors"
                   aria-label="Cenário anterior"
                 >
                   <i data-lucide="chevron-left" class="w-4 h-4"></i>
@@ -520,7 +510,7 @@
                 <button
                   type="button"
                   onclick="stepHeroSlide(1)"
-                  class="w-9 h-9 rounded-full bg-proverde-500/25 hover:bg-proverde-500/45 border border-proverde-300/40 flex items-center justify-center text-proverde-300 hover:text-white transition-colors"
+                  class="w-9 h-9 rounded-full bg-proverde-500/35 hover:bg-proverde-500/55 border border-proverde-300/50 flex items-center justify-center text-proverde-300 hover:text-white transition-colors"
                   aria-label="Próximo cenário"
                 >
                   <i data-lucide="chevron-right" class="w-4 h-4"></i>
@@ -530,49 +520,48 @@
           </div>
         </div>
 
-        <!-- COLUNA DIREITA: VITRINE INTERATIVA 3D DO EMBLEMA OFICIAL PROVERDE -->
+        <!-- COLUNA DIREITA: VITRINE INTERATIVA DA LOGO ATUAL IMARA -->
         <div class="lg:col-span-5 hero-orb-stage flex justify-center">
           <div
             id="hero-3d-orb"
             class="hero-orb-card relative w-full max-w-[440px] aspect-square rounded-[42px] p-6 sm:p-8 flex flex-col items-center justify-center overflow-visible select-none"
           >
-            <!-- Reflexo Especular Giratório Contido -->
             <div class="absolute inset-0 rounded-[42px] overflow-hidden pointer-events-none">
               <div class="orb-specular-sweep"></div>
             </div>
 
-            <!-- Anéis Orbitais Sutis -->
-            <svg class="pointer-events-none absolute inset-5 w-[calc(100%-40px)] h-[calc(100%-40px)] orbital-ring-dashed opacity-45" viewBox="0 0 300 300" aria-hidden="true">
-              <circle cx="150" cy="150" r="136" fill="none" stroke="#4CE8D4" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="5 9" />
-              <circle cx="150" cy="150" r="106" fill="none" stroke="#9BA8B0" stroke-opacity="0.25" stroke-width="1" />
-              <circle cx="150" cy="14" r="3.5" fill="#4CE8D4" />
-              <circle cx="286" cy="150" r="3" fill="#D9E2E7" />
+            <svg class="pointer-events-none absolute inset-5 w-[calc(100%-40px)] h-[calc(100%-40px)] orbital-ring-dashed opacity-60" viewBox="0 0 300 300" aria-hidden="true">
+              <circle cx="150" cy="150" r="136" fill="none" stroke="#EEDB98" stroke-opacity="0.48" stroke-width="1.2" stroke-dasharray="5 9" />
+              <circle cx="150" cy="150" r="108" fill="none" stroke="#9BA063" stroke-opacity="0.5" stroke-width="1" />
+              <circle cx="150" cy="14" r="4" fill="#EEDB98" />
+              <circle cx="286" cy="150" r="3.5" fill="#9BA063" />
             </svg>
 
-            <!-- EMBLEMA 3D ISOLADO OFICIAL DA PROVERDE EM GRANDE ESCALA (230px–275px) -->
-            <div class="hero-emblem-3d relative z-10 flex flex-col items-center">
-              <svg
-                class="w-[220px] h-[220px] sm:w-[268px] sm:h-[268px] overflow-visible"
-                viewBox="0 0 200 200"
-                role="img"
-                aria-label="Emblema 3D Oficial ProVerde em três camadas esculpidas"
-              >
-                <use href="#proverde-emblem-3d"></use>
-              </svg>
-              <!-- Assinatura Oficial Discreta na Base do Pedestal -->
-              <div class="mt-1 px-4 py-1 rounded-full bg-obsidian-950/80 border border-white/10 backdrop-blur-md flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-proverde-300"></span>
-                <span class="font-display text-xs font-bold tracking-tight">
-                  <span class="pv-wordmark-pro">Pro</span><span class="pv-wordmark-verde">Verde</span>
-                </span>
-                <span class="text-[10px] text-silver-400 uppercase tracking-widest">360º ESG</span>
+            <!-- Placa Monumental Integrada em #5D463C com a Logo Atual IMARA -->
+            <div class="hero-emblem-3d relative z-10 flex flex-col items-center w-full px-3">
+              <div class="w-full rounded-3xl bg-[#5D463C] border border-[#EEDB98]/45 p-5 sm:p-6 shadow-[0_24px_50px_rgba(20,14,11,0.65)] flex flex-col items-center justify-center">
+                <img
+                  src="imara.png"
+                  alt="IMARA — Nascida para ser forte. Feita para transformar."
+                  class="w-full max-w-[295px] h-auto object-contain rounded-lg"
+                  onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
+                />
+                <svg class="hidden w-full max-w-[295px] h-auto overflow-visible" viewBox="0 0 580 185" role="img" aria-label="IMARA — Nascida para ser forte. Feita para transformar.">
+                  <use href="#imara-logo-complete"></use>
+                </svg>
+              </div>
+
+              <div class="mt-4 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#17513A] to-[#27664B] border border-[#EEDB98]/45 backdrop-blur-md flex items-center gap-2 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-[#EEDB98]"></span>
+                <span class="font-display text-xs font-bold tracking-wider text-[#EEDB98]">IMARA</span>
+                <span class="text-[10px] text-[#EDE2CE] uppercase tracking-widest">360º ESG</span>
               </div>
             </div>
 
-            <!-- Badge Flutuante Dinâmico 1 (Topo Esquerdo) -->
-            <div class="absolute -top-3 -left-2 sm:-left-5 z-20 px-3.5 py-2.5 rounded-2xl bg-obsidian-950/90 border border-proverde-300/40 backdrop-blur-xl shadow-2xl max-w-[205px] transition-all duration-300">
+            <!-- Badge Flutuante 1 -->
+            <div class="absolute -top-3 -left-2 sm:-left-5 z-20 px-3.5 py-2.5 rounded-2xl bg-[#5D463C]/95 border border-proverde-300/45 backdrop-blur-xl shadow-2xl max-w-[205px] transition-all duration-300">
               <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-proverde-500/20 border border-proverde-300/35 flex items-center justify-center text-proverde-300 shrink-0">
+                <span class="w-7 h-7 rounded-xl bg-pine-900 border border-proverde-300/40 flex items-center justify-center text-proverde-300 shrink-0">
                   <i data-lucide="activity" class="w-4 h-4"></i>
                 </span>
                 <div>
@@ -582,25 +571,25 @@
               </div>
             </div>
 
-            <!-- Badge Flutuante Dinâmico 2 (Direita Meio/Topo) -->
-            <div class="absolute top-10 -right-2 sm:-right-6 z-20 px-3.5 py-2.5 rounded-2xl bg-obsidian-950/90 border border-silver-200/25 backdrop-blur-xl shadow-2xl max-w-[200px] transition-all duration-300">
+            <!-- Badge Flutuante 2 -->
+            <div class="absolute top-10 -right-2 sm:-right-6 z-20 px-3.5 py-2.5 rounded-2xl bg-[#17513A]/95 border border-proverde-300/35 backdrop-blur-xl shadow-2xl max-w-[200px] transition-all duration-300">
               <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-silver-100 shrink-0">
+                <span class="w-7 h-7 rounded-xl bg-white/10 border border-proverde-300/25 flex items-center justify-center text-silver-100 shrink-0">
                   <i data-lucide="shield-check" class="w-4 h-4 text-proverde-300"></i>
                 </span>
                 <div>
-                  <p id="orb-badge-2-kicker" class="text-[10px] uppercase tracking-wider text-silver-400 font-bold">Padrão Global</p>
+                  <p id="orb-badge-2-kicker" class="text-[10px] uppercase tracking-wider text-proverde-300 font-bold">Padrão Global</p>
                   <p id="orb-badge-2-val" class="font-display text-xs font-bold text-white leading-tight">GRI · SASB · ISSB</p>
                 </div>
               </div>
             </div>
 
-            <!-- Badge Flutuante Dinâmico 3 (Base Direita/Esquerda) -->
-            <div class="absolute -bottom-4 right-3 sm:right-6 z-20 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-pine-900/95 to-obsidian-950/95 border border-proverde-300/40 backdrop-blur-xl shadow-2xl transition-all duration-300">
+            <!-- Badge Flutuante 3 -->
+            <div class="absolute -bottom-4 right-3 sm:right-6 z-20 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#17513A] via-[#3A5A42] to-[#5D463C] border border-proverde-300/50 backdrop-blur-xl shadow-2xl transition-all duration-300">
               <div class="flex items-center gap-2.5">
                 <i data-lucide="trending-up" class="w-4 h-4 text-proverde-300 shrink-0"></i>
                 <div>
-                  <p id="orb-badge-3-kicker" class="text-[10px] uppercase tracking-wider text-proverde-200 font-bold">Valor Equilibrado</p>
+                  <p id="orb-badge-3-kicker" class="text-[10px] uppercase tracking-wider text-proverde-300 font-bold">Valor Equilibrado</p>
                   <p id="orb-badge-3-val" class="font-display text-xs font-bold text-white">Impacto Positivo 360º</p>
                 </div>
               </div>
@@ -611,17 +600,17 @@
       </div>
     </div>
 
-    <!-- FAIXA FLUTUANTE DE TELEMETRIA & MÉTRICAS ANIMADAS NA BASE DA DOBRA INICIAL -->
-    <div class="relative z-20 border-t border-proverde-300/20 bg-obsidian-950/80 backdrop-blur-xl">
+    <!-- Faixa de Métricas na Base do Hero -->
+    <div class="relative z-20 border-t border-proverde-300/25 bg-gradient-to-r from-[#5D463C]/95 via-[#3B4A3B]/92 to-[#17513A]/95 backdrop-blur-xl">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-8 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-8 divide-y sm:divide-y-0 lg:divide-x divide-proverde-300/20">
           <div class="pt-2 lg:pt-0 flex items-center gap-3.5">
             <div class="font-display text-3xl sm:text-4xl font-extrabold text-grad-turquoise-silver shrink-0">
               <span class="counter-num" data-target="15">0</span><span class="text-xl">d</span>
             </div>
             <div>
               <p class="font-display font-bold text-xs sm:text-sm text-white">Diagnóstico Rápido</p>
-              <p class="text-[11px] text-silver-400">Para cenários de crise ou escassez ESG</p>
+              <p class="text-[11px] text-silver-200/85">Para cenários de crise ou escassez ESG</p>
             </div>
           </div>
 
@@ -631,7 +620,7 @@
             </div>
             <div>
               <p class="font-display font-bold text-xs sm:text-sm text-white">Sustentabilidade Prática</p>
-              <p class="text-[11px] text-silver-400">Execução hands-on anti-greenwashing</p>
+              <p class="text-[11px] text-silver-200/85">Execução hands-on anti-greenwashing</p>
             </div>
           </div>
 
@@ -641,7 +630,7 @@
             </div>
             <div>
               <p class="font-display font-bold text-xs sm:text-sm text-white">Frameworks Globais</p>
-              <p class="text-[11px] text-silver-400">Alinhamento GRI, SASB e ISSB (IFRS)</p>
+              <p class="text-[11px] text-silver-200/85">Alinhamento GRI, SASB e ISSB (IFRS)</p>
             </div>
           </div>
 
@@ -651,7 +640,7 @@
             </div>
             <div>
               <p class="font-display font-bold text-xs sm:text-sm text-white">Geração de Valor</p>
-              <p class="text-[11px] text-silver-400">Ambiente, sociedade e acionistas</p>
+              <p class="text-[11px] text-silver-200/85">Ambiente, sociedade e acionistas</p>
             </div>
           </div>
         </div>
@@ -660,138 +649,134 @@
   </section>
 
   <!-- ==========================================================================
-       3. A PROVERDE ("MUITO PRAZER, SOMOS A PROVERDE" — EDITORIAL SUZANO)
+       3. A IMARA ("NASCIDA PARA SER FORTE. FEITA PARA TRANSFORMAR.")
        ========================================================================== -->
   <section id="a-proverde" class="py-20 lg:py-28 bg-pv-sage-editorial relative overflow-hidden">
-    <!-- Marca d'Água Decorativa Oficial da Folha 3D -->
     <svg class="pointer-events-none absolute -right-24 -top-16 w-[440px] h-[440px] opacity-[0.055]" viewBox="0 0 200 200" aria-hidden="true">
-      <use href="#proverde-emblem-3d"></use>
+      <use href="#imara-emblem-mark"></use>
     </svg>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-        <!-- Coluna Visual com Moldura Orgânica Estilo Suzano + Selo Institucional Oficial -->
         <div class="lg:col-span-5 reveal">
           <div class="relative">
-            <div class="suzano-organic-frame overflow-hidden shadow-2xl border-4 border-white/80 bg-pine-950 aspect-[4/5] relative">
+            <div class="suzano-organic-frame overflow-hidden shadow-2xl border-4 border-[#EEDB98]/80 bg-[#17513A] aspect-[4/5] relative">
               <img
                 src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1000&q=85"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/0D2B27/4CE8D4?text=Vitalidade+Corporativa+ProVerde';"
-                alt="Folhagem esmeralda iluminada simbolizando vitalidade regenerativa e resiliência empresarial"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/17513A/EEDB98?text=IMARA+Transformacao+ESG';"
+                alt="Folhagem natural simbolizando força regenerativa e resiliência empresarial IMARA"
                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-pine-950/20 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#5D463C]/95 via-[#17513A]/40 to-transparent"></div>
 
-              <!-- Assinatura Interna na Imagem -->
               <div class="absolute bottom-6 left-6 right-6 text-white">
-                <p class="text-xs uppercase tracking-[0.18em] text-proverde-300 font-bold mb-1">Transição Corporativa</p>
+                <p class="text-xs uppercase tracking-[0.18em] text-proverde-300 font-bold mb-1">Nascida para ser forte</p>
                 <p class="font-display font-bold text-lg leading-snug">
-                  Resgatando a vitalidade dos negócios rumo a uma economia verde, ética e rentável.
+                  Feita para transformar desafios operacionais em vitalidade sustentável, ética e rentável.
                 </p>
               </div>
             </div>
 
-            <!-- Selo Institucional Flutuante com o Logótipo Oficial -->
-            <div class="pv-gradient-card-dark rounded-3xl p-4 sm:p-5 absolute -top-6 -right-3 sm:-right-6 max-w-[235px] text-white backdrop-blur-xl">
-              <div class="flex items-center gap-3">
-                <svg class="w-11 h-11 shrink-0" viewBox="0 0 200 200" aria-hidden="true">
-                  <use href="#proverde-emblem-3d"></use>
-                </svg>
-                <div>
-                  <p class="font-display font-bold text-sm leading-tight">
-                    <span class="pv-wordmark-pro">Pro</span><span class="pv-wordmark-verde">Verde</span>
-                  </p>
-                  <p class="text-[11px] text-proverde-300 font-medium mt-0.5">Médias &amp; Grandes Contas</p>
-                </div>
-              </div>
+            <!-- Selo Institucional Flutuante com a Logo Atual IMARA -->
+            <div class="bg-[#5D463C] border border-[#EEDB98]/45 shadow-2xl rounded-3xl p-4 sm:p-5 absolute -top-6 -right-3 sm:-right-6 max-w-[245px] text-white">
+              <img
+                src="imara.png"
+                alt="IMARA"
+                class="h-10 w-auto object-contain rounded"
+                onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
+              />
+              <svg class="hidden h-10 w-auto" viewBox="0 0 580 185" aria-hidden="true">
+                <use href="#imara-logo-complete"></use>
+              </svg>
+              <p class="text-[11px] text-proverde-300 font-medium mt-1.5">Consultoria B2B · Médias &amp; Grandes Contas</p>
             </div>
           </div>
         </div>
 
-        <!-- Coluna Editorial: Propósito + Painel Interativo Missão, Visão e 4 Valores -->
         <div class="lg:col-span-7 space-y-8 reveal">
           <div class="space-y-4">
-            <span class="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.2em] text-proverde-600">
-              <span class="w-7 h-0.5 bg-proverde-500 rounded-full"></span>
+            <span class="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.2em] text-pine-900">
+              <span class="w-7 h-0.5 bg-gradient-to-r from-[#17513A] to-[#9BA063] rounded-full"></span>
               IDENTIDADE ORGANIZACIONAL &amp; PROPÓSITO
             </span>
-            <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-obsidian-950 tracking-tight leading-[1.12]">
-              Muito prazer, somos a <span class="text-grad-pine-emerald">ProVerde.</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#5D463C] tracking-tight leading-[1.12]">
+              Muito prazer, somos a <span class="text-grad-pine-emerald">IMARA.</span>
             </h2>
-            <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+            <p class="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-pine-900">
+              Nascida para ser forte. Feita para transformar.
+            </p>
+            <p class="text-[#5D463C]/90 text-base sm:text-lg leading-relaxed">
               Atuamos como parceiro estratégico de <strong>empresas de médio e grande porte</strong> que precisam converter pressões regulatórias, exigências de investidores e gargalos operacionais em resultados concretos — unindo rigor técnico global a uma execução 100% <em>hands-on</em>.
             </p>
           </div>
 
-          <!-- Painel Interativo: Missão & Visão -->
           <div class="grid sm:grid-cols-2 gap-4">
-            <div class="pv-gradient-card-light rounded-3xl p-6 space-y-3 hover:border-proverde-400 transition-all">
+            <div class="pv-gradient-card-light rounded-3xl p-6 space-y-3 hover:border-pine-900/50 transition-all">
               <div class="flex items-center justify-between">
                 <span class="px-3 py-1 rounded-full text-[11px] font-display font-extrabold uppercase tracking-wider bg-pine-900 text-proverde-300">Missão</span>
-                <i data-lucide="compass" class="w-5 h-5 text-proverde-600"></i>
+                <i data-lucide="compass" class="w-5 h-5 text-pine-900"></i>
               </div>
-              <h3 class="font-display font-bold text-lg text-obsidian-950">De escassez a crescimento seguro</h3>
-              <p class="text-sm text-slate-700 leading-relaxed">
+              <h3 class="font-display font-bold text-lg text-[#5D463C]">De escassez a crescimento seguro</h3>
+              <p class="text-sm text-[#5D463C]/85 leading-relaxed">
                 Orientar e capacitar empresas de médio e grande porte na integração das melhores práticas de ESG, transformando desafios de sustentabilidade em vantagens competitivas e revertendo cenários de escassez em oportunidades de crescimento seguro.
               </p>
             </div>
 
-            <div class="pv-gradient-card-light rounded-3xl p-6 space-y-3 hover:border-proverde-400 transition-all">
+            <div class="pv-gradient-card-light rounded-3xl p-6 space-y-3 hover:border-pine-900/50 transition-all">
               <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full text-[11px] font-display font-extrabold uppercase tracking-wider bg-pine-900 text-proverde-300">Visão</span>
-                <i data-lucide="sparkles" class="w-5 h-5 text-proverde-600"></i>
+                <span class="px-3 py-1 rounded-full text-[11px] font-display font-extrabold uppercase tracking-wider bg-[#5D463C] text-proverde-300">Visão</span>
+                <i data-lucide="sparkles" class="w-5 h-5 text-pine-900"></i>
               </div>
-              <h3 class="font-display font-bold text-lg text-obsidian-950">Vitalidade e liderança sustentável</h3>
-              <p class="text-sm text-slate-700 leading-relaxed">
+              <h3 class="font-display font-bold text-lg text-[#5D463C]">Vitalidade e liderança sustentável</h3>
+              <p class="text-sm text-[#5D463C]/85 leading-relaxed">
                 Ser a consultoria de referência em transformação sustentável no mercado, reconhecida por resgatar a vitalidade dos negócios e liderar a transição corporativa para uma economia verde, ética e responsável.
               </p>
             </div>
           </div>
 
-          <!-- Os 4 Valores Inegociáveis da ProVerde -->
           <div class="space-y-3">
-            <p class="text-xs font-display font-extrabold uppercase tracking-[0.18em] text-pine-800">
+            <p class="text-xs font-display font-extrabold uppercase tracking-[0.18em] text-pine-900">
               Nossos 4 Valores Inegociáveis
             </p>
             <div class="grid sm:grid-cols-2 gap-3.5">
               <div class="pv-gradient-card-light rounded-2xl p-4 flex items-start gap-3.5">
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-pine-900 to-proverde-600 text-proverde-200 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#17513A] via-[#3A7048] to-[#9BA063] text-[#EEDB98] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                   <i data-lucide="wrench" class="w-4 h-4"></i>
                 </span>
                 <div>
-                  <h4 class="font-display font-bold text-sm text-obsidian-950">Sustentabilidade Prática</h4>
-                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Entregamos soluções reais e aplicáveis, combatendo frontalmente o <em>greenwashing</em>.</p>
+                  <h4 class="font-display font-bold text-sm text-[#5D463C]">Sustentabilidade Prática</h4>
+                  <p class="text-xs text-[#5D463C]/80 mt-0.5 leading-relaxed">Entregamos soluções reais e aplicáveis, combatendo frontalmente o <em>greenwashing</em>.</p>
                 </div>
               </div>
 
               <div class="pv-gradient-card-light rounded-2xl p-4 flex items-start gap-3.5">
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-pine-900 to-proverde-600 text-proverde-200 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#17513A] via-[#3A7048] to-[#9BA063] text-[#EEDB98] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                   <i data-lucide="scale" class="w-4 h-4"></i>
                 </span>
                 <div>
-                  <h4 class="font-display font-bold text-sm text-obsidian-950">Transparência e Ética</h4>
-                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Condução de processos e métricas com clareza absoluta na governança.</p>
+                  <h4 class="font-display font-bold text-sm text-[#5D463C]">Transparência e Ética</h4>
+                  <p class="text-xs text-[#5D463C]/80 mt-0.5 leading-relaxed">Condução de processos e métricas com clareza absoluta na governança.</p>
                 </div>
               </div>
 
               <div class="pv-gradient-card-light rounded-2xl p-4 flex items-start gap-3.5">
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-pine-900 to-proverde-600 text-proverde-200 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#17513A] via-[#3A7048] to-[#9BA063] text-[#EEDB98] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                   <i data-lucide="shield" class="w-4 h-4"></i>
                 </span>
                 <div>
-                  <h4 class="font-display font-bold text-sm text-obsidian-950">Resiliência Corporativa</h4>
-                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Foco em tirar empresas da vulnerabilidade operacional e da escassez.</p>
+                  <h4 class="font-display font-bold text-sm text-[#5D463C]">Resiliência Corporativa</h4>
+                  <p class="text-xs text-[#5D463C]/80 mt-0.5 leading-relaxed">Foco em tirar empresas da vulnerabilidade operacional e da escassez.</p>
                 </div>
               </div>
 
               <div class="pv-gradient-card-light rounded-2xl p-4 flex items-start gap-3.5">
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-pine-900 to-proverde-600 text-proverde-200 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#17513A] via-[#3A7048] to-[#9BA063] text-[#EEDB98] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                   <i data-lucide="globe-2" class="w-4 h-4"></i>
                 </span>
                 <div>
-                  <h4 class="font-display font-bold text-sm text-obsidian-950">Impacto Positivo 360º</h4>
-                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Valor equilibrado para o meio ambiente, a sociedade e os acionistas.</p>
+                  <h4 class="font-display font-bold text-sm text-[#5D463C]">Impacto Positivo 360º</h4>
+                  <p class="text-xs text-[#5D463C]/80 mt-0.5 leading-relaxed">Valor equilibrado para o meio ambiente, a sociedade e os acionistas.</p>
                 </div>
               </div>
             </div>
@@ -803,138 +788,132 @@
   </section>
 
   <!-- ==========================================================================
-       4. SOLUÇÕES & METODOLOGIA HANDS-ON (CARDS 01 A 04 EM GRADIENTE ESCURO)
+       4. SOLUÇÕES & METODOLOGIA HANDS-ON (CARDS 01 A 04)
        ========================================================================== -->
   <section id="solucoes" class="py-20 lg:py-28 bg-pv-dark-mesh text-white relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <!-- Cabeçalho -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
         <div class="max-w-2xl space-y-3">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pine-900/80 border border-proverde-300/30 text-proverde-300 text-xs font-display font-bold uppercase tracking-wider">
-            ARQUITETURA DE SOLUÇÕES B2B · METODOLOGIA PRÓPRIA
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.08] border border-proverde-300/40 text-proverde-300 text-xs font-display font-bold uppercase tracking-wider">
+            ARQUITETURA DE SOLUÇÕES B2B · METODOLOGIA IMARA
           </div>
           <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-tight">
             Quatro pilares executivos para proteger valor de mercado e destravar crescimento
           </h2>
         </div>
-        <p class="text-silver-200/80 max-w-md text-sm sm:text-base">
+        <p class="text-silver-200/90 max-w-md text-sm sm:text-base">
           Clique em qualquer solução numerada para abrir o <strong>Dossiê Executivo</strong> com entregáveis práticos, prazos e KPIs monitorados.
         </p>
       </div>
 
-      <!-- Grelha de Cards Numerados 01 a 04 -->
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Card 01 -->
         <article
           onclick="openSolutionModal(0)"
           tabindex="0"
           onkeydown="if(event.key==='Enter') openSolutionModal(0)"
-          class="pv-gradient-card-dark rounded-[28px] p-7 cursor-pointer group hover:-translate-y-2 hover:border-proverde-300/60 transition-all duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-proverde-300"
+          class="pv-gradient-card-dark rounded-[28px] p-7 cursor-pointer group hover:-translate-y-2 hover:border-proverde-300/65 transition-all duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-proverde-300"
         >
           <div class="space-y-5">
             <div class="flex items-center justify-between">
               <span class="font-display text-4xl font-extrabold text-grad-turquoise-silver">01</span>
-              <span class="w-11 h-11 rounded-2xl bg-pine-800/70 border border-proverde-300/30 flex items-center justify-center text-proverde-300 group-hover:scale-110 transition-transform">
+              <span class="w-11 h-11 rounded-2xl bg-white/[0.08] border border-proverde-300/35 flex items-center justify-center text-proverde-300 group-hover:scale-110 transition-transform">
                 <i data-lucide="zap" class="w-5 h-5"></i>
               </span>
             </div>
-            <h3 class="font-display text-xl font-bold text-white group-hover:text-proverde-200 transition-colors leading-snug">
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-proverde-300 transition-colors leading-snug">
               Diagnóstico Rápido para Crise e Escassez ESG
             </h3>
-            <p class="text-sm text-silver-200/80 leading-relaxed">
+            <p class="text-sm text-silver-200/85 leading-relaxed">
               Metodologia proprietária de intervenção ágil para estancar vulnerabilidades operacionais, hídricas, energéticas ou pressões regulatórias urgentes.
             </p>
           </div>
-          <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+          <div class="pt-6 mt-6 border-t border-proverde-300/20 flex items-center justify-between">
             <span class="text-xs font-display font-bold uppercase tracking-wider text-proverde-300">Inspecionar KPIs</span>
-            <span class="w-8 h-8 rounded-full bg-proverde-400/20 group-hover:bg-proverde-300 text-proverde-300 group-hover:text-obsidian-950 flex items-center justify-center transition-all">
+            <span class="w-8 h-8 rounded-full bg-proverde-400/25 group-hover:bg-proverde-300 text-proverde-300 group-hover:text-pine-950 flex items-center justify-center transition-all">
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </span>
           </div>
         </article>
 
-        <!-- Card 02 -->
         <article
           onclick="openSolutionModal(1)"
           tabindex="0"
           onkeydown="if(event.key==='Enter') openSolutionModal(1)"
-          class="pv-gradient-card-dark rounded-[28px] p-7 cursor-pointer group hover:-translate-y-2 hover:border-proverde-300/60 transition-all duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-proverde-300"
+          class="pv-gradient-card-dark rounded-[28px] p-7 cursor-pointer group hover:-translate-y-2 hover:border-proverde-300/65 transition-all duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-proverde-300"
         >
           <div class="space-y-5">
             <div class="flex items-center justify-between">
               <span class="font-display text-4xl font-extrabold text-grad-turquoise-silver">02</span>
-              <span class="w-11 h-11 rounded-2xl bg-pine-800/70 border border-proverde-300/30 flex items-center justify-center text-proverde-300 group-hover:scale-110 transition-transform">
+              <span class="w-11 h-11 rounded-2xl bg-white/[0.08] border border-proverde-300/35 flex items-center justify-center text-proverde-300 group-hover:scale-110 transition-transform">
                 <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
               </span>
             </div>
-            <h3 class="font-display text-xl font-bold text-white group-hover:text-proverde-200 transition-colors leading-snug">
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-proverde-300 transition-colors leading-snug">
               Adequação à Realidade Financeira e Operacional
             </h3>
-            <p class="text-sm text-silver-200/80 leading-relaxed">
+            <p class="text-sm text-silver-200/85 leading-relaxed">
               Planos <em>hands-on</em> de ecoeficiência, economia circular e descarbonização desenhados sob medida para o fluxo de caixa de médias e grandes empresas.
             </p>
           </div>
-          <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+          <div class="pt-6 mt-6 border-t border-proverde-300/20 flex items-center justify-between">
             <span class="text-xs font-display font-bold uppercase tracking-wider text-proverde-300">Inspecionar KPIs</span>
-            <span class="w-8 h-8 rounded-full bg-proverde-400/20 group-hover:bg-proverde-300 text-proverde-300 group-hover:text-obsidian-950 flex items-center justify-center transition-all">
+            <span class="w-8 h-8 rounded-full bg-proverde-400/25 group-hover:bg-proverde-300 text-proverde-300 group-hover:text-pine-950 flex items-center justify-center transition-all">
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </span>
           </div>
         </article>
 
-        <!-- Card 03 -->
         <article
           onclick="openSolutionModal(2)"
           tabindex="0"
           onkeydown="if(event.key==='Enter') openSolutionModal(2)"
-          class="pv-gradient-card-dark rounded-[28px] p-7 cursor-pointer group hover:-translate-y-2 hover:border-proverde-300/60 transition-all duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-proverde-300"
+          class="pv-gradient-card-dark rounded-[28px] p-7 cursor-pointer group hover:-translate-y-2 hover:border-proverde-300/65 transition-all duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-proverde-300"
         >
           <div class="space-y-5">
             <div class="flex items-center justify-between">
               <span class="font-display text-4xl font-extrabold text-grad-turquoise-silver">03</span>
-              <span class="w-11 h-11 rounded-2xl bg-pine-800/70 border border-proverde-300/30 flex items-center justify-center text-proverde-300 group-hover:scale-110 transition-transform">
+              <span class="w-11 h-11 rounded-2xl bg-white/[0.08] border border-proverde-300/35 flex items-center justify-center text-proverde-300 group-hover:scale-110 transition-transform">
                 <i data-lucide="landmark" class="w-5 h-5"></i>
               </span>
             </div>
-            <h3 class="font-display text-xl font-bold text-white group-hover:text-proverde-200 transition-colors leading-snug">
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-proverde-300 transition-colors leading-snug">
               Desbloqueio de Crédito Verde &amp; Investidores
             </h3>
-            <p class="text-sm text-silver-200/80 leading-relaxed">
+            <p class="text-sm text-silver-200/85 leading-relaxed">
               Estruturação técnica de relatórios ESG, linhas de base e metas SPTs exigidas por bancos e fundos para liberar aportes e financiamentos verdes.
             </p>
           </div>
-          <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+          <div class="pt-6 mt-6 border-t border-proverde-300/20 flex items-center justify-between">
             <span class="text-xs font-display font-bold uppercase tracking-wider text-proverde-300">Inspecionar KPIs</span>
-            <span class="w-8 h-8 rounded-full bg-proverde-400/20 group-hover:bg-proverde-300 text-proverde-300 group-hover:text-obsidian-950 flex items-center justify-center transition-all">
+            <span class="w-8 h-8 rounded-full bg-proverde-400/25 group-hover:bg-proverde-300 text-proverde-300 group-hover:text-pine-950 flex items-center justify-center transition-all">
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </span>
           </div>
         </article>
 
-        <!-- Card 04 -->
         <article
           onclick="openSolutionModal(3)"
           tabindex="0"
           onkeydown="if(event.key==='Enter') openSolutionModal(3)"
-          class="pv-gradient-card-dark rounded-[28px] p-7 cursor-pointer group hover:-translate-y-2 hover:border-proverde-300/60 transition-all duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-proverde-300"
+          class="pv-gradient-card-dark rounded-[28px] p-7 cursor-pointer group hover:-translate-y-2 hover:border-proverde-300/65 transition-all duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-proverde-300"
         >
           <div class="space-y-5">
             <div class="flex items-center justify-between">
               <span class="font-display text-4xl font-extrabold text-grad-turquoise-silver">04</span>
-              <span class="w-11 h-11 rounded-2xl bg-pine-800/70 border border-proverde-300/30 flex items-center justify-center text-proverde-300 group-hover:scale-110 transition-transform">
+              <span class="w-11 h-11 rounded-2xl bg-white/[0.08] border border-proverde-300/35 flex items-center justify-center text-proverde-300 group-hover:scale-110 transition-transform">
                 <i data-lucide="file-check-2" class="w-5 h-5"></i>
               </span>
             </div>
-            <h3 class="font-display text-xl font-bold text-white group-hover:text-proverde-200 transition-colors leading-snug">
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-proverde-300 transition-colors leading-snug">
               Governança &amp; Frameworks Globais (GRI, SASB, ISSB)
             </h3>
-            <p class="text-sm text-silver-200/80 leading-relaxed">
+            <p class="text-sm text-silver-200/85 leading-relaxed">
               Conformidade regulatória nacional e internacional, matriz de dupla materialidade e reportes auditáveis alinhados às normas IFRS S1/S2.
             </p>
           </div>
-          <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+          <div class="pt-6 mt-6 border-t border-proverde-300/20 flex items-center justify-between">
             <span class="text-xs font-display font-bold uppercase tracking-wider text-proverde-300">Inspecionar KPIs</span>
-            <span class="w-8 h-8 rounded-full bg-proverde-400/20 group-hover:bg-proverde-300 text-proverde-300 group-hover:text-obsidian-950 flex items-center justify-center transition-all">
+            <span class="w-8 h-8 rounded-full bg-proverde-400/25 group-hover:bg-proverde-300 text-proverde-300 group-hover:text-pine-950 flex items-center justify-center transition-all">
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </span>
           </div>
@@ -944,25 +923,23 @@
   </section>
 
   <!-- ==========================================================================
-       5. COMPROMISSOS & DIFERENCIAIS POR DIMENSÃO (FILTRO E · S · G + COMPARATIVO)
+       5. COMPROMISSOS & DIFERENCIAIS POR DIMENSÃO (E · S · G)
        ========================================================================== -->
   <section id="compromissos" class="py-20 lg:py-28 bg-pv-mineral-soft relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
 
-      <!-- Cabeçalho + Botões de Filtro Interativo -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
         <div class="max-w-2xl space-y-3">
-          <span class="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.2em] text-proverde-600">
-            <span class="w-7 h-0.5 bg-proverde-500 rounded-full"></span>
+          <span class="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.2em] text-pine-900">
+            <span class="w-7 h-0.5 bg-gradient-to-r from-[#17513A] to-[#9BA063] rounded-full"></span>
             ENTREGAS TANGÍVEIS POR DIMENSÃO
           </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-obsidian-950 tracking-tight">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#5D463C] tracking-tight">
             Compromissos práticos para tirar operações da vulnerabilidade
           </h2>
         </div>
 
-        <!-- Filtro Todos | Ambiental [E] | Social [S] | Governança [G] -->
-        <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-pine-950/90 border border-proverde-400/30 shadow-lg" role="group" aria-label="Filtrar entregas por eixo ESG">
+        <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-gradient-to-r from-[#5D463C] to-[#17513A] border border-proverde-300/35 shadow-lg" role="group" aria-label="Filtrar entregas por eixo ESG">
           <button type="button" onclick="filterEsgAxis('all')" data-axis-btn="all" class="axis-btn px-4 py-2 rounded-xl font-display font-bold text-xs bg-gradient-to-r from-proverde-400 to-proverde-300 text-obsidian-950 transition-all">
             Todos (360º)
           </button>
@@ -978,21 +955,20 @@
         </div>
       </div>
 
-      <!-- Grelha Dinâmica de Entregas -->
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div data-axis-card="E" class="pv-gradient-card-light rounded-3xl p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
               <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-pine-900 text-proverde-300">Ambiental [E]</span>
-              <span class="text-xs font-semibold text-pine-800">Mitigação de Escassez</span>
+              <span class="text-xs font-semibold text-pine-900">Mitigação de Escassez</span>
             </div>
-            <h3 class="font-display text-lg font-bold text-obsidian-950">Segurança Hídrica, Energética &amp; Insumos Críticos</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">
+            <h3 class="font-display text-lg font-bold text-[#5D463C]">Segurança Hídrica, Energética &amp; Insumos Críticos</h3>
+            <p class="text-sm text-[#5D463C]/85 leading-relaxed">
               Reengenharia de consumo e circularidade industrial para blindar a produção contra crises de abastecimento e reduzir diretamente o OPEX.
             </p>
           </div>
-          <div class="pt-4 mt-5 border-t border-proverde-500/15 flex items-center justify-between text-xs">
-            <span class="text-slate-500">Indicador-chave:</span>
+          <div class="pt-4 mt-5 border-t border-[#BFAA85]/45 flex items-center justify-between text-xs">
+            <span class="text-[#5D463C]/70">Indicador-chave:</span>
             <span class="font-display font-bold text-pine-900">Economia R$/unidade produzida</span>
           </div>
         </div>
@@ -1001,15 +977,15 @@
           <div class="space-y-4">
             <div class="flex items-center justify-between">
               <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-pine-900 text-proverde-300">Ambiental [E]</span>
-              <span class="text-xs font-semibold text-pine-800">Clima &amp; Carbono</span>
+              <span class="text-xs font-semibold text-pine-900">Clima &amp; Carbono</span>
             </div>
-            <h3 class="font-display text-lg font-bold text-obsidian-950">Inventário GHG Protocol &amp; Descarbonização Viável</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">
+            <h3 class="font-display text-lg font-bold text-[#5D463C]">Inventário GHG Protocol &amp; Descarbonização Viável</h3>
+            <p class="text-sm text-[#5D463C]/85 leading-relaxed">
               Mensuração auditável dos Escopos 1, 2 e 3 com curva de abatimento priorizada por retorno financeiro e exigência de clientes exportadores.
             </p>
           </div>
-          <div class="pt-4 mt-5 border-t border-proverde-500/15 flex items-center justify-between text-xs">
-            <span class="text-slate-500">Indicador-chave:</span>
+          <div class="pt-4 mt-5 border-t border-[#BFAA85]/45 flex items-center justify-between text-xs">
+            <span class="text-[#5D463C]/70">Indicador-chave:</span>
             <span class="font-display font-bold text-pine-900">tCO₂e evitadas + ROI operacional</span>
           </div>
         </div>
@@ -1017,16 +993,16 @@
         <div data-axis-card="S" class="pv-gradient-card-light rounded-3xl p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-pine-800 text-silver-100">Social [S]</span>
-              <span class="text-xs font-semibold text-pine-800">Cadeia B2B</span>
+              <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-[#9BA063] text-[#17513A]">Social [S]</span>
+              <span class="text-xs font-semibold text-pine-900">Cadeia B2B</span>
             </div>
-            <h3 class="font-display text-lg font-bold text-obsidian-950">Homologação Socioambiental de Fornecedores</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">
+            <h3 class="font-display text-lg font-bold text-[#5D463C]">Homologação Socioambiental de Fornecedores</h3>
+            <p class="text-sm text-[#5D463C]/85 leading-relaxed">
               Rastreabilidade e critérios éticos na cadeia de suprimentos, prevenindo passivos trabalhistas, bloqueios comerciais e danos reputacionais.
             </p>
           </div>
-          <div class="pt-4 mt-5 border-t border-proverde-500/15 flex items-center justify-between text-xs">
-            <span class="text-slate-500">Indicador-chave:</span>
+          <div class="pt-4 mt-5 border-t border-[#BFAA85]/45 flex items-center justify-between text-xs">
+            <span class="text-[#5D463C]/70">Indicador-chave:</span>
             <span class="font-display font-bold text-pine-900">% da cadeia crítica auditada</span>
           </div>
         </div>
@@ -1034,16 +1010,16 @@
         <div data-axis-card="S" class="pv-gradient-card-light rounded-3xl p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-pine-800 text-silver-100">Social [S]</span>
-              <span class="text-xs font-semibold text-pine-800">Cultura &amp; Liderança</span>
+              <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-[#9BA063] text-[#17513A]">Social [S]</span>
+              <span class="text-xs font-semibold text-pine-900">Cultura &amp; Liderança</span>
             </div>
-            <h3 class="font-display text-lg font-bold text-obsidian-950">Capacitação Executiva &amp; Segurança Operacional</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">
-              Programas práticos para conselhos, gestores e equipas técnicas incorporarem metas sustentáveis e segurança ocupacional na rotina diária.
+            <h3 class="font-display text-lg font-bold text-[#5D463C]">Capacitação Executiva &amp; Segurança Operacional</h3>
+            <p class="text-sm text-[#5D463C]/85 leading-relaxed">
+              Programas práticos para conselhos, gestores e equipes técnicas incorporarem metas sustentáveis e segurança ocupacional na rotina diária.
             </p>
           </div>
-          <div class="pt-4 mt-5 border-t border-proverde-500/15 flex items-center justify-between text-xs">
-            <span class="text-slate-500">Indicador-chave:</span>
+          <div class="pt-4 mt-5 border-t border-[#BFAA85]/45 flex items-center justify-between text-xs">
+            <span class="text-[#5D463C]/70">Indicador-chave:</span>
             <span class="font-display font-bold text-pine-900">Lideranças com metas ESG ativas</span>
           </div>
         </div>
@@ -1051,16 +1027,16 @@
         <div data-axis-card="G" class="pv-gradient-card-light rounded-3xl p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-obsidian-900 text-proverde-300">Governança [G]</span>
-              <span class="text-xs font-semibold text-pine-800">GRI · SASB · ISSB</span>
+              <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-[#5D463C] text-proverde-300">Governança [G]</span>
+              <span class="text-xs font-semibold text-pine-900">GRI · SASB · ISSB</span>
             </div>
-            <h3 class="font-display text-lg font-bold text-obsidian-950">Relatórios Auditáveis &amp; Blindagem Anti-Greenwashing</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">
+            <h3 class="font-display text-lg font-bold text-[#5D463C]">Relatórios Auditáveis &amp; Blindagem Anti-Greenwashing</h3>
+            <p class="text-sm text-[#5D463C]/85 leading-relaxed">
               Estruturação completa de controles internos e relatórios anuais em conformidade com IFRS S1/S2 e Resolução CVM 193 com lastro documental.
             </p>
           </div>
-          <div class="pt-4 mt-5 border-t border-proverde-500/15 flex items-center justify-between text-xs">
-            <span class="text-slate-500">Indicador-chave:</span>
+          <div class="pt-4 mt-5 border-t border-[#BFAA85]/45 flex items-center justify-between text-xs">
+            <span class="text-[#5D463C]/70">Indicador-chave:</span>
             <span class="font-display font-bold text-pine-900">100% de rastreabilidade p/ auditoria</span>
           </div>
         </div>
@@ -1068,49 +1044,55 @@
         <div data-axis-card="G" class="pv-gradient-card-light rounded-3xl p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-obsidian-900 text-proverde-300">Governança &amp; Capital [G]</span>
-              <span class="text-xs font-semibold text-pine-800">Crédito Verde</span>
+              <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-[#5D463C] text-proverde-300">Governança &amp; Capital [G]</span>
+              <span class="text-xs font-semibold text-pine-900">Crédito Verde</span>
             </div>
-            <h3 class="font-display text-lg font-bold text-obsidian-950">Enquadramento para Financiamentos &amp; Aportes Verdes</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">
+            <h3 class="font-display text-lg font-bold text-[#5D463C]">Enquadramento para Financiamentos &amp; Aportes Verdes</h3>
+            <p class="text-sm text-[#5D463C]/85 leading-relaxed">
               Alinhamento de indicadores e governança corporativa às exigências de bancos e investidores institucionais para reduzir o custo de capital.
             </p>
           </div>
-          <div class="pt-4 mt-5 border-t border-proverde-500/15 flex items-center justify-between text-xs">
-            <span class="text-slate-500">Indicador-chave:</span>
+          <div class="pt-4 mt-5 border-t border-[#BFAA85]/45 flex items-center justify-between text-xs">
+            <span class="text-[#5D463C]/70">Indicador-chave:</span>
             <span class="font-display font-bold text-pine-900">Elegibilidade p/ linhas sustentáveis</span>
           </div>
         </div>
       </div>
 
-      <!-- Quadro Comparativo Executivo: Abordagem Hands-On ProVerde vs Consultorias Teóricas -->
+      <!-- Quadro Comparativo Executivo IMARA -->
       <div class="pv-gradient-card-dark rounded-[32px] p-7 sm:p-10 text-white reveal">
         <div class="grid lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-5 space-y-4">
-            <div class="flex items-center gap-3">
-              <svg class="w-11 h-11 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#proverde-emblem-3d"></use></svg>
-              <div>
-                <p class="text-xs uppercase tracking-widest text-proverde-300 font-bold">Diferencial Competitivo</p>
-                <h3 class="font-display text-2xl font-extrabold text-white">Por que escolher a ProVerde?</h3>
+            <div class="space-y-2">
+              <div class="inline-block rounded-xl bg-[#5D463C] px-3 py-2 border border-[#EEDB98]/30">
+                <img
+                  src="imara.png"
+                  alt="IMARA"
+                  class="h-10 w-auto object-contain rounded"
+                  onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
+                />
+                <svg class="hidden h-10 w-auto" viewBox="0 0 580 185" aria-hidden="true"><use href="#imara-logo-complete"></use></svg>
               </div>
+              <p class="text-xs uppercase tracking-widest text-proverde-300 font-bold pt-1">Diferencial Competitivo</p>
+              <h3 class="font-display text-2xl font-extrabold text-white">Por que escolher a IMARA?</h3>
             </div>
-            <p class="text-sm text-silver-200/85 leading-relaxed">
+            <p class="text-sm text-silver-200/90 leading-relaxed">
               Empresas tradicionais em atualização não podem perder meses com diagnósticos abstratos. Nossa senioridade converte normas complexas em execução direta no chão de fábrica e no conselho.
             </p>
           </div>
 
           <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-            <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3">
+            <div class="p-5 rounded-2xl bg-black/20 border border-silver-400/25 space-y-3">
               <p class="text-xs font-display font-bold uppercase tracking-wider text-silver-400">Consultorias Teóricas Tradicionais</p>
-              <ul class="space-y-2 text-xs text-silver-200/75">
-                <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i> Relatórios extensos desconectados da operação e do caixa</li>
-                <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i> Pacotes padronizados que ignoram crises imediatas de escassez</li>
-                <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i> Risco de promessas genéricas vulneráveis a greenwashing</li>
+              <ul class="space-y-2 text-xs text-silver-200/80">
+                <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-proverde-300/70 shrink-0 mt-0.5"></i> Relatórios extensos desconectados da operação e do caixa</li>
+                <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-proverde-300/70 shrink-0 mt-0.5"></i> Pacotes padronizados que ignoram crises imediatas de escassez</li>
+                <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-proverde-300/70 shrink-0 mt-0.5"></i> Risco de promessas genéricas vulneráveis a greenwashing</li>
               </ul>
             </div>
 
-            <div class="p-5 rounded-2xl bg-gradient-to-br from-pine-800/80 to-pine-950/95 border border-proverde-300/45 space-y-3">
-              <p class="text-xs font-display font-bold uppercase tracking-wider text-proverde-300">Metodologia Hands-On ProVerde</p>
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-[#17513A] via-[#2B6645] to-[#9BA063]/45 border border-proverde-300/55 space-y-3 shadow-lg">
+              <p class="text-xs font-display font-bold uppercase tracking-wider text-proverde-300">Metodologia Hands-On IMARA</p>
               <ul class="space-y-2 text-xs text-white">
                 <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-proverde-300 shrink-0 mt-0.5"></i> Diagnóstico rápido focado em estancar escassez e gerar caixa</li>
                 <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-proverde-300 shrink-0 mt-0.5"></i> Estratégia calibrada à realidade financeira de médias e grandes</li>
@@ -1125,42 +1107,39 @@
   </section>
 
   <!-- ==========================================================================
-       6. SIMULADOR INTERATIVO DE MATURIDADE & PRONTIDÃO ESG (4 SLIDERS B2B)
+       6. SIMULADOR INTERATIVO DE MATURIDADE & PRONTIDÃO ESG
        ========================================================================== -->
   <section id="simulador" class="py-20 lg:py-28 bg-pv-sage-editorial relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
         <div class="max-w-2xl space-y-3">
-          <span class="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.2em] text-proverde-600">
-            <span class="w-7 h-0.5 bg-proverde-500 rounded-full"></span>
+          <span class="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.2em] text-pine-900">
+            <span class="w-7 h-0.5 bg-gradient-to-r from-[#17513A] to-[#9BA063] rounded-full"></span>
             DIAGNÓSTICO INTERATIVO EM TEMPO REAL
           </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-obsidian-950 tracking-tight">
-            Simulador de Maturidade &amp; Índice de Resiliência ProVerde
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#5D463C] tracking-tight">
+            Simulador de Maturidade &amp; Índice de Resiliência IMARA
           </h2>
-          <p class="text-slate-700 text-sm sm:text-base">
+          <p class="text-[#5D463C]/85 text-sm sm:text-base">
             Ajuste os 4 eixos abaixo (ou escolha um perfil típico B2B) para calcular instantaneamente a prontidão da sua empresa e gerar uma recomendação personalizada.
           </p>
         </div>
 
-        <!-- Perfis Rápidos Pré-Configurados -->
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="applySimPreset(25, 30, 20, 15)" class="px-3.5 py-2 rounded-full text-xs font-display font-bold bg-white hover:bg-pine-900 hover:text-proverde-300 text-obsidian-950 border border-proverde-500/25 transition-all">
+          <button type="button" onclick="applySimPreset(25, 30, 20, 15)" class="px-3.5 py-2 rounded-full text-xs font-display font-bold bg-white/90 hover:bg-pine-900 hover:text-proverde-300 text-[#5D463C] border border-[#BFAA85] transition-all">
             Cenário de Escassez / Crise
           </button>
-          <button type="button" onclick="applySimPreset(55, 50, 45, 40)" class="px-3.5 py-2 rounded-full text-xs font-display font-bold bg-white hover:bg-pine-900 hover:text-proverde-300 text-obsidian-950 border border-proverde-500/25 transition-all">
+          <button type="button" onclick="applySimPreset(55, 50, 45, 40)" class="px-3.5 py-2 rounded-full text-xs font-display font-bold bg-white/90 hover:bg-pine-900 hover:text-proverde-300 text-[#5D463C] border border-[#BFAA85] transition-all">
             Média Empresa em Transição
           </button>
-          <button type="button" onclick="applySimPreset(78, 74, 70, 68)" class="px-3.5 py-2 rounded-full text-xs font-display font-bold bg-white hover:bg-pine-900 hover:text-proverde-300 text-obsidian-950 border border-proverde-500/25 transition-all">
+          <button type="button" onclick="applySimPreset(78, 74, 70, 68)" class="px-3.5 py-2 rounded-full text-xs font-display font-bold bg-white/90 hover:bg-pine-900 hover:text-proverde-300 text-[#5D463C] border border-[#BFAA85] transition-all">
             Grande Conta / Captação Verde
           </button>
         </div>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-        <!-- Coluna Esquerda: 4 Controlos Deslizantes + Porte -->
         <div class="lg:col-span-7 pv-gradient-card-light rounded-[32px] p-6 sm:p-9 flex flex-col justify-between space-y-7 reveal">
-          <!-- Seletor de Porte Corporativo -->
           <div class="space-y-2.5">
             <label class="block text-xs font-display font-extrabold uppercase tracking-wider text-pine-900">
               Perfil da Operação Avaliada
@@ -1169,101 +1148,95 @@
               <button type="button" onclick="setSimCompanyTier('Média Empresa')" data-tier="Média Empresa" class="tier-btn py-2.5 px-3.5 rounded-xl font-display font-bold text-xs bg-pine-900 text-proverde-300 border border-proverde-400/40 transition-all">
                 Média Empresa
               </button>
-              <button type="button" onclick="setSimCompanyTier('Grande Empresa')" data-tier="Grande Empresa" class="tier-btn py-2.5 px-3.5 rounded-xl font-display font-bold text-xs bg-white/80 text-slate-700 border border-slate-300/70 hover:border-proverde-500 transition-all">
+              <button type="button" onclick="setSimCompanyTier('Grande Empresa')" data-tier="Grande Empresa" class="tier-btn py-2.5 px-3.5 rounded-xl font-display font-bold text-xs bg-white/85 text-[#5D463C] border border-[#BFAA85] hover:border-pine-900 transition-all">
                 Grande Empresa
               </button>
-              <button type="button" onclick="setSimCompanyTier('Grupo Industrial / Exportador')" data-tier="Grupo Industrial / Exportador" class="tier-btn py-2.5 px-3.5 rounded-xl font-display font-bold text-xs bg-white/80 text-slate-700 border border-slate-300/70 hover:border-proverde-500 transition-all">
+              <button type="button" onclick="setSimCompanyTier('Grupo Industrial / Exportador')" data-tier="Grupo Industrial / Exportador" class="tier-btn py-2.5 px-3.5 rounded-xl font-display font-bold text-xs bg-white/85 text-[#5D463C] border border-[#BFAA85] hover:border-pine-900 transition-all">
                 Indústria / Exportadora
               </button>
             </div>
           </div>
 
-          <!-- Slider 1: Gestão de Escassez e Recursos -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label for="slider-escassez" class="font-display font-bold text-sm text-obsidian-950 flex items-center gap-2">
-                <i data-lucide="droplets" class="w-4 h-4 text-proverde-600"></i>
+              <label for="slider-escassez" class="font-display font-bold text-sm text-[#5D463C] flex items-center gap-2">
+                <i data-lucide="droplets" class="w-4 h-4 text-pine-900"></i>
                 1. Gestão de Escassez &amp; Eficiência de Recursos
               </label>
-              <span id="lbl-slider-escassez" class="font-display font-extrabold text-sm text-proverde-600 bg-white px-2.5 py-0.5 rounded-lg border border-proverde-500/20">45%</span>
+              <span id="lbl-slider-escassez" class="font-display font-extrabold text-sm text-pine-900 bg-[#EEDB98]/65 px-2.5 py-0.5 rounded-lg border border-[#9BA063]/50">45%</span>
             </div>
             <input id="slider-escassez" type="range" min="0" max="100" value="45" oninput="recalcSimulator()" class="pv-range" />
-            <div class="flex justify-between text-[11px] text-slate-500">
+            <div class="flex justify-between text-[11px] text-[#5D463C]/70">
               <span>Alta vulnerabilidade / perdas</span>
               <span>Operação circular resiliente</span>
             </div>
           </div>
 
-          <!-- Slider 2: Maturidade de Governança -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label for="slider-gov" class="font-display font-bold text-sm text-obsidian-950 flex items-center gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-proverde-600"></i>
+              <label for="slider-gov" class="font-display font-bold text-sm text-[#5D463C] flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-pine-900"></i>
                 2. Maturidade de Governança, Ética &amp; Controles
               </label>
-              <span id="lbl-slider-gov" class="font-display font-extrabold text-sm text-proverde-600 bg-white px-2.5 py-0.5 rounded-lg border border-proverde-500/20">50%</span>
+              <span id="lbl-slider-gov" class="font-display font-extrabold text-sm text-pine-900 bg-[#EEDB98]/65 px-2.5 py-0.5 rounded-lg border border-[#9BA063]/50">50%</span>
             </div>
             <input id="slider-gov" type="range" min="0" max="100" value="50" oninput="recalcSimulator()" class="pv-range" />
-            <div class="flex justify-between text-[11px] text-slate-500">
+            <div class="flex justify-between text-[11px] text-[#5D463C]/70">
               <span>Ações informais / dispersas</span>
               <span>Comitê ESG &amp; metas auditáveis</span>
             </div>
           </div>
 
-          <!-- Slider 3: Prontidão para Crédito Verde / Investidores -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label for="slider-credito" class="font-display font-bold text-sm text-obsidian-950 flex items-center gap-2">
-                <i data-lucide="landmark" class="w-4 h-4 text-proverde-600"></i>
+              <label for="slider-credito" class="font-display font-bold text-sm text-[#5D463C] flex items-center gap-2">
+                <i data-lucide="landmark" class="w-4 h-4 text-pine-900"></i>
                 3. Prontidão para Crédito Verde &amp; Investidores
               </label>
-              <span id="lbl-slider-credito" class="font-display font-extrabold text-sm text-proverde-600 bg-white px-2.5 py-0.5 rounded-lg border border-proverde-500/20">40%</span>
+              <span id="lbl-slider-credito" class="font-display font-extrabold text-sm text-pine-900 bg-[#EEDB98]/65 px-2.5 py-0.5 rounded-lg border border-[#9BA063]/50">40%</span>
             </div>
             <input id="slider-credito" type="range" min="0" max="100" value="40" oninput="recalcSimulator()" class="pv-range" />
-            <div class="flex justify-between text-[11px] text-slate-500">
+            <div class="flex justify-between text-[11px] text-[#5D463C]/70">
               <span>Sem dossiê / KPIs financeiros</span>
               <span>Apto p/ linhas verdes e SLL</span>
             </div>
           </div>
 
-          <!-- Slider 4: Conformidade GRI / SASB / ISSB -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label for="slider-normas" class="font-display font-bold text-sm text-obsidian-950 flex items-center gap-2">
-                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-proverde-600"></i>
+              <label for="slider-normas" class="font-display font-bold text-sm text-[#5D463C] flex items-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-pine-900"></i>
                 4. Conformidade Normativa (GRI · SASB · ISSB)
               </label>
-              <span id="lbl-slider-normas" class="font-display font-extrabold text-sm text-proverde-600 bg-white px-2.5 py-0.5 rounded-lg border border-proverde-500/20">35%</span>
+              <span id="lbl-slider-normas" class="font-display font-extrabold text-sm text-pine-900 bg-[#EEDB98]/65 px-2.5 py-0.5 rounded-lg border border-[#9BA063]/50">35%</span>
             </div>
             <input id="slider-normas" type="range" min="0" max="100" value="35" oninput="recalcSimulator()" class="pv-range" />
-            <div class="flex justify-between text-[11px] text-slate-500">
+            <div class="flex justify-between text-[11px] text-[#5D463C]/70">
               <span>Sem reporte padronizado</span>
               <span>Aderente ao IFRS S1/S2 &amp; GRI</span>
             </div>
           </div>
         </div>
 
-        <!-- Coluna Direita: Painel de Resultado com Índice ProVerde (0-100%) -->
+        <!-- Coluna Direita: Resultado Instantâneo IMARA -->
         <div class="lg:col-span-5 pv-gradient-card-dark rounded-[32px] p-6 sm:p-8 text-white flex flex-col justify-between space-y-6 reveal">
-          <!-- Topo com Logo Oficial -->
-          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <div class="flex items-center justify-between border-b border-proverde-300/20 pb-4">
             <div class="flex items-center gap-2.5">
-              <svg class="w-9 h-9 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#proverde-emblem-3d"></use></svg>
+              <svg class="w-9 h-9 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#imara-emblem-mark"></use></svg>
               <div>
-                <p class="text-[10px] uppercase tracking-widest text-silver-400 font-bold">Relatório Instantâneo</p>
-                <p class="font-display font-bold text-sm text-white">Índice de Resiliência ProVerde</p>
+                <p class="text-[10px] uppercase tracking-widest text-proverde-300 font-bold">Relatório Instantâneo</p>
+                <p class="font-display font-bold text-sm text-white">Índice de Resiliência IMARA</p>
               </div>
             </div>
-            <span id="sim-status-pill" class="px-3 py-1 rounded-full text-xs font-display font-bold bg-proverde-400/20 text-proverde-300 border border-proverde-300/35">
+            <span id="sim-status-pill" class="px-3 py-1 rounded-full text-xs font-display font-bold bg-proverde-400/25 text-proverde-300 border border-proverde-300/40">
               Estruturação Tática
             </span>
           </div>
 
-          <!-- Medidor Circular + Diagnóstico Principal -->
           <div class="flex items-center gap-5">
             <div class="relative w-28 h-28 shrink-0">
               <svg class="w-28 h-28" viewBox="0 0 120 120">
-                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="10"></circle>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(238,219,152,0.16)" stroke-width="10"></circle>
                 <circle
                   id="sim-gauge-circle"
                   class="gauge-progress"
@@ -1271,7 +1244,7 @@
                   cy="60"
                   r="50"
                   fill="none"
-                  stroke="#4CE8D4"
+                  stroke="#EEDB98"
                   stroke-width="10"
                   stroke-linecap="round"
                   stroke-dasharray="314.16"
@@ -1280,7 +1253,7 @@
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center">
                 <span class="font-display text-3xl font-extrabold text-white"><span id="sim-total-pct">43</span><span class="text-base text-proverde-300">%</span></span>
-                <span class="text-[9px] uppercase tracking-widest text-silver-400">Resiliência</span>
+                <span class="text-[9px] uppercase tracking-widest text-silver-200/80">Resiliência</span>
               </div>
             </div>
 
@@ -1288,21 +1261,20 @@
               <h3 id="sim-diag-title" class="font-display font-bold text-base text-proverde-300 leading-snug">
                 Oportunidade de blindagem operacional e destravamento de Crédito Verde
               </h3>
-              <p id="sim-diag-desc" class="text-xs text-silver-200/85 leading-relaxed">
+              <p id="sim-diag-desc" class="text-xs text-silver-200/90 leading-relaxed">
                 Há espaço imediato para converter iniciativas isoladas em indicadores auditáveis GRI/ISSB que reduzem risco e atraem capital.
               </p>
             </div>
           </div>
 
-          <!-- Barras Visuais por Eixo -->
-          <div class="space-y-3 bg-obsidian-950/65 p-4 rounded-2xl border border-white/10">
+          <div class="space-y-3 bg-black/20 p-4 rounded-2xl border border-proverde-300/20">
             <div class="space-y-1">
               <div class="flex justify-between text-[11px]">
                 <span class="text-silver-200">Mitigação de Escassez &amp; Recursos</span>
                 <span id="bar-txt-1" class="font-display font-bold text-proverde-300">45%</span>
               </div>
               <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div id="bar-fill-1" class="h-full bg-gradient-to-r from-proverde-500 to-proverde-300 rounded-full transition-all duration-300" style="width: 45%"></div>
+                <div id="bar-fill-1" class="h-full bg-gradient-to-r from-[#9BA063] to-[#EEDB98] rounded-full transition-all duration-300" style="width: 45%"></div>
               </div>
             </div>
 
@@ -1312,7 +1284,7 @@
                 <span id="bar-txt-2" class="font-display font-bold text-proverde-300">50%</span>
               </div>
               <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div id="bar-fill-2" class="h-full bg-gradient-to-r from-proverde-500 to-proverde-300 rounded-full transition-all duration-300" style="width: 50%"></div>
+                <div id="bar-fill-2" class="h-full bg-gradient-to-r from-[#9BA063] to-[#EEDB98] rounded-full transition-all duration-300" style="width: 50%"></div>
               </div>
             </div>
 
@@ -1322,7 +1294,7 @@
                 <span id="bar-txt-3" class="font-display font-bold text-proverde-300">40%</span>
               </div>
               <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div id="bar-fill-3" class="h-full bg-gradient-to-r from-proverde-500 to-proverde-300 rounded-full transition-all duration-300" style="width: 40%"></div>
+                <div id="bar-fill-3" class="h-full bg-gradient-to-r from-[#9BA063] to-[#EEDB98] rounded-full transition-all duration-300" style="width: 40%"></div>
               </div>
             </div>
 
@@ -1332,20 +1304,18 @@
                 <span id="bar-txt-4" class="font-display font-bold text-proverde-300">35%</span>
               </div>
               <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div id="bar-fill-4" class="h-full bg-gradient-to-r from-proverde-500 to-proverde-300 rounded-full transition-all duration-300" style="width: 35%"></div>
+                <div id="bar-fill-4" class="h-full bg-gradient-to-r from-[#9BA063] to-[#EEDB98] rounded-full transition-all duration-300" style="width: 35%"></div>
               </div>
             </div>
           </div>
 
-          <!-- Plano de Ação Recomendado -->
-          <div class="p-4 rounded-2xl bg-pine-900/65 border border-proverde-300/30 space-y-1.5">
-            <p class="text-[10px] font-display font-extrabold uppercase tracking-widest text-proverde-300">Prioridade Recomendada ProVerde</p>
+          <div class="p-4 rounded-2xl bg-white/[0.06] border border-proverde-300/35 space-y-1.5">
+            <p class="text-[10px] font-display font-extrabold uppercase tracking-widest text-proverde-300">Prioridade Recomendada IMARA</p>
             <p id="sim-priority-action" class="text-xs text-silver-100 leading-relaxed">
               Iniciar pelo Pilar 04 &amp; 03: implantar matriz de materialidade GRI/ISSB e dossiê técnico de KPIs para qualificar a empresa junto a linhas de Crédito Verde.
             </p>
           </div>
 
-          <!-- CTA que Preenche Automaticamente o Formulário Abaixo -->
           <button
             type="button"
             onclick="transferDiagnosisToForm()"
@@ -1360,235 +1330,228 @@
   </section>
 
   <!-- ==========================================================================
-       7. CONTACTO EXECUTIVO B2B & PERGUNTAS ESTRATÉGICAS
+       7. CONTATO EXECUTIVO B2B & PERGUNTAS ESTRATÉGICAS
        ========================================================================== -->
-<section id="contato" class="py-20 lg:py-28 bg-pv-mineral-soft border-t border-proverde-500/15">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid lg:grid-cols-12 gap-12 items-start">
+  <section id="contato" class="py-20 lg:py-28 bg-pv-mineral-soft border-t border-[#BFAA85]/45">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
 
-      <!-- Coluna Esquerda: Canais Diretos + Compromisso de Confidencialidade -->
-      <div class="lg:col-span-5 space-y-6 reveal">
-        <div class="space-y-3">
-          <span class="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.2em] text-proverde-600">
-            <span class="w-7 h-0.5 bg-proverde-500 rounded-full"></span>
-            ATENDIMENTO EXECUTIVO B2B
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-obsidian-950 tracking-tight leading-tight">
-            Vamos transformar os desafios ESG da sua operação em resultado?
-          </h2>
-          <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-            Converse diretamente com consultores seniores especializados em estruturar resiliência operacional, relatórios auditáveis e captação verde para médias e grandes empresas.
-          </p>
-        </div>
-
-        <!-- Cartão Institucional com Logo Horizontal Completa -->
-        <div class="pv-gradient-card-dark rounded-3xl p-6 text-white space-y-5">
-          <div class="flex items-center gap-3 pb-4 border-b border-white/10">
-            <svg class="w-11 h-11 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#proverde-emblem-3d"></use></svg>
-            <div>
-              <p class="font-display text-xl font-bold leading-none">
-                <span class="pv-wordmark-pro">Pro</span><span class="pv-wordmark-verde">Verde</span>
-              </p>
-              <p class="text-[11px] text-silver-400 mt-1">Mesa Executiva São Paulo · Atuação Nacional</p>
-            </div>
-          </div>
-
-          <div class="space-y-3.5 text-sm">
-            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/[0.04] border border-white/10">
-              <div class="flex items-center gap-3 truncate">
-                <i data-lucide="mail" class="w-4 h-4 text-proverde-300 shrink-0"></i>
-                <span class="text-xs sm:text-sm text-silver-100 truncate">executivoProVerde@gmail.com</span>
-              </div>
-              <button type="button" onclick="copyText('executivoProVerde@gmail.com', 'E-mail executivo copiado!')" class="px-2.5 py-1 rounded-lg bg-proverde-500/25 hover:bg-proverde-500/40 text-proverde-200 text-xs font-semibold shrink-0">
-                Copiar
-              </button>
-            </div>
-
-            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.04] border border-white/10">
-              <i data-lucide="phone-call" class="w-4 h-4 text-proverde-300 shrink-0"></i>
-              <span class="text-xs sm:text-sm text-silver-100">+55 (11) 3480-9200 · Atendimento Seg–Sex, 8h às 19h</span>
-            </div>
-
-            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.04] border border-white/10">
-              <i data-lucide="lock" class="w-4 h-4 text-proverde-300 shrink-0"></i>
-              <span class="text-xs text-silver-200">Termo de Confidencialidade (NDA) padrão desde a 1ª reunião.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mini Accordion Rápido de Dúvidas Decisórias -->
-        <div class="space-y-2.5">
-          <div class="pv-gradient-card-light rounded-2xl overflow-hidden">
-            <button type="button" onclick="toggleFaqItem(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-xs sm:text-sm text-obsidian-950">
-              <span>Quanto tempo leva o Diagnóstico Rápido da ProVerde?</span>
-              <i data-lucide="chevron-down" id="faq-chevron-0" class="w-4 h-4 text-proverde-600 transition-transform"></i>
-            </button>
-            <div id="faq-ans-0" class="px-5 pb-4 text-xs text-slate-600 leading-relaxed">
-              Entre 15 e 21 dias úteis mapeamos os focos críticos de escassez, riscos regulatórios e oportunidades rápidas de eficiência operacional, entregando um plano executivo priorizado.
-            </div>
-          </div>
-
-          <div class="pv-gradient-card-light rounded-2xl overflow-hidden">
-            <button type="button" onclick="toggleFaqItem(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-xs sm:text-sm text-obsidian-950">
-              <span>Atendem empresas que ainda não possuem relatório ESG?</span>
-              <i data-lucide="chevron-down" id="faq-chevron-1" class="w-4 h-4 text-proverde-600 transition-transform"></i>
-            </button>
-            <div id="faq-ans-1" class="hidden px-5 pb-4 text-xs text-slate-600 leading-relaxed">
-              Sim. Estruturamos desde a primeira matriz de materialidade e governança interna até relatórios completos GRI, SASB e ISSB prontos para bancos e investidores.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Coluna Direita: Formulário Executivo B2B Validado com Gateway de E-mail -->
-      <div class="lg:col-span-7 pv-gradient-card-light rounded-[32px] p-6 sm:p-10 reveal">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-proverde-500/15">
-          <div>
-            <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-proverde-600">Solicitação de Reunião Técnica</span>
-            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-obsidian-950">Agende um Diagnóstico Executivo</h3>
-          </div>
-          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-pine-900 text-proverde-300">SLA: Retorno em até 24h úteis</span>
-        </div>
-
-<form id="executive-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="submitExecutiveForm(event)" novalidate class="space-y-5">          <!-- Proteção Anti-Spam (Honeypot invisível) -->
-          <input type="text" id="f-honey" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
-
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="f-nome" class="block text-xs font-display font-bold text-obsidian-950 mb-1.5">Nome Completo *</label>
-              <input id="f-nome" name="nome" type="text" required placeholder="Ex.: Ricardo Vasconcelos" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300/80 text-sm text-obsidian-950 focus:outline-none focus:border-proverde-500" />
-              <p id="err-f-nome" class="hidden text-xs text-rose-600 mt-1">Informe seu nome completo.</p>
-            </div>
-
-            <div>
-              <label for="f-cargo" class="block text-xs font-display font-bold text-obsidian-950 mb-1.5">Cargo Executivo *</label>
-              <input id="f-cargo" name="cargo" type="text" required placeholder="Ex.: Diretor Financeiro (CFO) / Gerente ESG" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300/80 text-sm text-obsidian-950 focus:outline-none focus:border-proverde-500" />
-              <p id="err-f-cargo" class="hidden text-xs text-rose-600 mt-1">Informe seu cargo atual.</p>
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="f-empresa" class="block text-xs font-display font-bold text-obsidian-950 mb-1.5">Empresa *</label>
-              <input id="f-empresa" name="empresa" type="text" required placeholder="Nome da organização" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300/80 text-sm text-obsidian-950 focus:outline-none focus:border-proverde-500" />
-              <p id="err-f-empresa" class="hidden text-xs text-rose-600 mt-1">Informe o nome da empresa.</p>
-            </div>
-
-            <div>
-              <label for="f-email" class="block text-xs font-display font-bold text-obsidian-950 mb-1.5">E-mail Corporativo *</label>
-              <input id="f-email" name="email" type="email" required placeholder="nome@empresa.com.br" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300/80 text-sm text-obsidian-950 focus:outline-none focus:border-proverde-500" />
-              <p id="err-f-email" class="hidden text-xs text-rose-600 mt-1">Informe um e-mail corporativo válido.</p>
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="f-porte" class="block text-xs font-display font-bold text-obsidian-950 mb-1.5">Porte da Empresa</label>
-              <select id="f-porte" name="porte" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300/80 text-sm text-obsidian-950 focus:outline-none focus:border-proverde-500">
-                <option value="Média Empresa">Média Empresa (R$ 40M – R$ 300M/ano)</option>
-                <option value="Grande Empresa">Grande Empresa (+R$ 300M/ano)</option>
-                <option value="Grupo Industrial / Exportador">Grupo Industrial / Exportador</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="f-desafio" class="block text-xs font-display font-bold text-obsidian-950 mb-1.5">Desafio Principal</label>
-              <select id="f-desafio" name="desafio" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300/80 text-sm text-obsidian-950 focus:outline-none focus:border-proverde-500">
-                <option value="Diagnóstico Rápido / Cenário de Escassez">01 · Diagnóstico Rápido / Escassez ESG</option>
-                <option value="Eficiência Operacional Hands-On">02 · Adequação Financeira &amp; Operacional</option>
-                <option value="Desbloqueio de Crédito Verde & Investidores">03 · Desbloqueio de Crédito Verde</option>
-                <option value="Conformidade GRI, SASB & ISSB">04 · Relatórios GRI, SASB &amp; ISSB</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label for="f-resumo" class="block text-xs font-display font-bold text-obsidian-950 mb-1.5">Resumo do Diagnóstico / Contexto da Demanda *</label>
-            <textarea
-              id="f-resumo"
-              name="resumo"
-              rows="4"
-              required
-              placeholder="Descreva brevemente seu cenário atual ou utilize o Simulador acima para preencher automaticamente este campo..."
-              class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300/80 text-sm text-obsidian-950 focus:outline-none focus:border-proverde-500"
-            ></textarea>
-            <p id="err-f-resumo" class="hidden text-xs text-rose-600 mt-1">Descreva brevemente o desafio ou anexe o simulador.</p>
-          </div>
-
-          <!-- Alerta de Erro de Envio (só aparece se houver falha de rede) -->
-          <div id="form-gateway-error" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs text-rose-700 leading-relaxed"></div>
-
-          <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
-            <button id="btn-submit-exec" type="submit" class="btn-pv-primary pl-6 pr-2.5 py-3 text-sm disabled:opacity-60 disabled:cursor-not-allowed">
-              <span id="btn-submit-label">Confirmar Solicitação Executiva</span>
-              <span class="arrow-orb"><i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-            </button>
-            <span class="text-xs text-slate-500 flex items-center gap-1.5">
-              <i data-lucide="shield-check" class="w-4 h-4 text-proverde-600"></i>
-              Conformidade LGPD &amp; Sigilo Corporativo
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <div class="space-y-3">
+            <span class="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.2em] text-pine-900">
+              <span class="w-7 h-0.5 bg-gradient-to-r from-[#17513A] to-[#9BA063] rounded-full"></span>
+              ATENDIMENTO EXECUTIVO B2B
             </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#5D463C] tracking-tight leading-tight">
+              Vamos transformar os desafios ESG da sua operação em resultado?
+            </h2>
+            <p class="text-[#5D463C]/85 text-sm sm:text-base leading-relaxed">
+              Converse diretamente com consultores seniores especializados em estruturar resiliência operacional, relatórios auditáveis e captação verde para médias e grandes empresas.
+            </p>
           </div>
-        </form>
 
-        <!-- Confirmação Elegante Pós-Envio -->
-        <div id="form-confirmation" class="hidden pv-gradient-card-dark rounded-3xl p-7 text-white space-y-4">
-          <div class="flex items-center gap-3.5">
-            <svg class="w-12 h-12 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#proverde-emblem-3d"></use></svg>
-            <div>
-              <p class="text-xs uppercase tracking-widest text-proverde-300 font-bold">Atendimento Prioritário Iniciado</p>
-              <h4 class="font-display text-xl font-extrabold">Protocolo <span id="protocol-code">PV-2026-9104</span></h4>
+          <!-- Cartão Institucional com Logo Atual IMARA -->
+          <div class="pv-gradient-card-dark rounded-3xl p-6 text-white space-y-5">
+            <div class="flex flex-col gap-2.5 pb-4 border-b border-proverde-300/20">
+              <div class="inline-block self-start rounded-xl bg-[#5D463C] px-3 py-2 border border-[#EEDB98]/30">
+                <img
+                  src="imara.png"
+                  alt="IMARA — Nascida para ser forte. Feita para transformar."
+                  class="h-11 w-auto object-contain rounded"
+                  onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
+                />
+                <svg class="hidden h-11 w-auto" viewBox="0 0 580 185" aria-hidden="true"><use href="#imara-logo-complete"></use></svg>
+              </div>
+              <p class="text-[11px] text-proverde-300/90 font-medium">Mesa Executiva São Paulo · Atuação Nacional</p>
+            </div>
+
+            <div class="space-y-3.5 text-sm">
+              <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/[0.06] border border-proverde-300/20">
+                <div class="flex items-center gap-3 truncate">
+                  <i data-lucide="mail" class="w-4 h-4 text-proverde-300 shrink-0"></i>
+                  <span class="text-xs sm:text-sm text-silver-100 truncate">executivoProVerde@gmail.com</span>
+                </div>
+                <button type="button" onclick="copyText('executivoProVerde@gmail.com', 'E-mail executivo copiado!')" class="px-2.5 py-1 rounded-lg bg-proverde-300 text-pine-950 hover:brightness-105 text-xs font-bold shrink-0">
+                  Copiar
+                </button>
+              </div>
+
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.06] border border-proverde-300/20">
+                <i data-lucide="phone-call" class="w-4 h-4 text-proverde-300 shrink-0"></i>
+                <span class="text-xs sm:text-sm text-silver-100">+55 (11) 3480-9200 · Atendimento Seg–Sex, 8h às 19h</span>
+              </div>
+
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.06] border border-proverde-300/20">
+                <i data-lucide="lock" class="w-4 h-4 text-proverde-300 shrink-0"></i>
+                <span class="text-xs text-silver-200">Termo de Confidencialidade (NDA) padrão desde a 1ª reunião.</span>
+              </div>
             </div>
           </div>
-          <p class="text-sm text-silver-200 leading-relaxed">
-            Recebemos os dados da sua operação em nossa mesa executiva. Um sócio ou consultor sênior da ProVerde entrará em contato em até 24 horas úteis com uma análise preliminar dedicada.
-          </p>
-          <button type="button" onclick="resetExecutiveForm()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-display font-bold text-proverde-300 transition-colors">
-            Enviar nova solicitação
-          </button>
-        </div>
-      </div>
 
+          <div class="space-y-2.5">
+            <div class="pv-gradient-card-light rounded-2xl overflow-hidden">
+              <button type="button" onclick="toggleFaqItem(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-xs sm:text-sm text-[#5D463C]">
+                <span>Quanto tempo leva o Diagnóstico Rápido da IMARA?</span>
+                <i data-lucide="chevron-down" id="faq-chevron-0" class="w-4 h-4 text-pine-900 transition-transform"></i>
+              </button>
+              <div id="faq-ans-0" class="px-5 pb-4 text-xs text-[#5D463C]/80 leading-relaxed">
+                Entre 15 e 21 dias úteis mapeamos os focos críticos de escassez, riscos regulatórios e oportunidades rápidas de eficiência operacional, entregando um plano executivo priorizado.
+              </div>
+            </div>
+
+            <div class="pv-gradient-card-light rounded-2xl overflow-hidden">
+              <button type="button" onclick="toggleFaqItem(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-display font-bold text-xs sm:text-sm text-[#5D463C]">
+                <span>Atendem empresas que ainda não possuem relatório ESG?</span>
+                <i data-lucide="chevron-down" id="faq-chevron-1" class="w-4 h-4 text-pine-900 transition-transform"></i>
+              </button>
+              <div id="faq-ans-1" class="hidden px-5 pb-4 text-xs text-[#5D463C]/80 leading-relaxed">
+                Sim. Estruturamos desde a primeira matriz de materialidade e governança interna até relatórios completos GRI, SASB e ISSB prontos para bancos e investidores.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Formulário Executivo B2B -->
+        <div class="lg:col-span-7 pv-gradient-card-light rounded-[32px] p-6 sm:p-10 reveal">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-[#BFAA85]/45">
+            <div>
+              <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-pine-900">Solicitação de Reunião Técnica</span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#5D463C]">Agende um Diagnóstico Executivo</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-pine-900 text-proverde-300">SLA: Retorno em até 24h úteis</span>
+          </div>
+
+          <form id="executive-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="submitExecutiveForm(event)" novalidate class="space-y-5">
+            <input type="text" id="f-honey" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-nome" class="block text-xs font-display font-bold text-[#5D463C] mb-1.5">Nome Completo *</label>
+                <input id="f-nome" name="nome" type="text" required placeholder="Ex.: Ricardo Vasconcelos" class="w-full px-4 py-3 rounded-xl bg-white border border-[#BFAA85] text-sm text-[#5D463C] focus:outline-none focus:border-pine-900" />
+                <p id="err-f-nome" class="hidden text-xs text-rose-700 mt-1">Informe seu nome completo.</p>
+              </div>
+
+              <div>
+                <label for="f-cargo" class="block text-xs font-display font-bold text-[#5D463C] mb-1.5">Cargo Executivo *</label>
+                <input id="f-cargo" name="cargo" type="text" required placeholder="Ex.: Diretor Financeiro (CFO) / Gerente ESG" class="w-full px-4 py-3 rounded-xl bg-white border border-[#BFAA85] text-sm text-[#5D463C] focus:outline-none focus:border-pine-900" />
+                <p id="err-f-cargo" class="hidden text-xs text-rose-700 mt-1">Informe seu cargo atual.</p>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-empresa" class="block text-xs font-display font-bold text-[#5D463C] mb-1.5">Empresa *</label>
+                <input id="f-empresa" name="empresa" type="text" required placeholder="Nome da organização" class="w-full px-4 py-3 rounded-xl bg-white border border-[#BFAA85] text-sm text-[#5D463C] focus:outline-none focus:border-pine-900" />
+                <p id="err-f-empresa" class="hidden text-xs text-rose-700 mt-1">Informe o nome da empresa.</p>
+              </div>
+
+              <div>
+                <label for="f-email" class="block text-xs font-display font-bold text-[#5D463C] mb-1.5">E-mail Corporativo *</label>
+                <input id="f-email" name="email" type="email" required placeholder="nome@empresa.com.br" class="w-full px-4 py-3 rounded-xl bg-white border border-[#BFAA85] text-sm text-[#5D463C] focus:outline-none focus:border-pine-900" />
+                <p id="err-f-email" class="hidden text-xs text-rose-700 mt-1">Informe um e-mail corporativo válido.</p>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-porte" class="block text-xs font-display font-bold text-[#5D463C] mb-1.5">Porte da Empresa</label>
+                <select id="f-porte" name="porte" class="w-full px-4 py-3 rounded-xl bg-white border border-[#BFAA85] text-sm text-[#5D463C] focus:outline-none focus:border-pine-900">
+                  <option value="Média Empresa">Média Empresa (R$ 40M – R$ 300M/ano)</option>
+                  <option value="Grande Empresa">Grande Empresa (+R$ 300M/ano)</option>
+                  <option value="Grupo Industrial / Exportador">Grupo Industrial / Exportador</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="f-desafio" class="block text-xs font-display font-bold text-[#5D463C] mb-1.5">Desafio Principal</label>
+                <select id="f-desafio" name="desafio" class="w-full px-4 py-3 rounded-xl bg-white border border-[#BFAA85] text-sm text-[#5D463C] focus:outline-none focus:border-pine-900">
+                  <option value="Diagnóstico Rápido / Cenário de Escassez">01 · Diagnóstico Rápido / Escassez ESG</option>
+                  <option value="Eficiência Operacional Hands-On">02 · Adequação Financeira &amp; Operacional</option>
+                  <option value="Desbloqueio de Crédito Verde & Investidores">03 · Desbloqueio de Crédito Verde</option>
+                  <option value="Conformidade GRI, SASB & ISSB">04 · Relatórios GRI, SASB &amp; ISSB</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="f-resumo" class="block text-xs font-display font-bold text-[#5D463C] mb-1.5">Resumo do Diagnóstico / Contexto da Demanda *</label>
+              <textarea
+                id="f-resumo"
+                name="resumo"
+                rows="4"
+                required
+                placeholder="Descreva brevemente seu cenário atual ou utilize o Simulador acima para preencher automaticamente este campo..."
+                class="w-full px-4 py-3 rounded-xl bg-white border border-[#BFAA85] text-sm text-[#5D463C] focus:outline-none focus:border-pine-900"
+              ></textarea>
+              <p id="err-f-resumo" class="hidden text-xs text-rose-700 mt-1">Descreva brevemente o desafio ou anexe o simulador.</p>
+            </div>
+
+            <div id="form-gateway-error" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs text-rose-700 leading-relaxed"></div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <button id="btn-submit-exec" type="submit" class="btn-pv-primary pl-6 pr-2.5 py-3 text-sm disabled:opacity-60 disabled:cursor-not-allowed">
+                <span id="btn-submit-label">Confirmar Solicitação Executiva</span>
+                <span class="arrow-orb"><i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+              </button>
+              <span class="text-xs text-[#5D463C]/75 flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-pine-900"></i>
+                Conformidade LGPD &amp; Sigilo Corporativo
+              </span>
+            </div>
+          </form>
+
+          <div id="form-confirmation" class="hidden pv-gradient-card-dark rounded-3xl p-7 text-white space-y-4">
+            <div class="flex items-center gap-3.5">
+              <svg class="w-12 h-12 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#imara-emblem-mark"></use></svg>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-proverde-300 font-bold">Atendimento Prioritário Iniciado</p>
+                <h4 class="font-display text-xl font-extrabold">Protocolo <span id="protocol-code">IM-2026-9104</span></h4>
+              </div>
+            </div>
+            <p class="text-sm text-silver-200 leading-relaxed">
+              Recebemos os dados da sua operação em nossa mesa executiva. Um sócio ou consultor sênior da IMARA entrará em contato em até 24 horas úteis com uma análise preliminar dedicada.
+            </p>
+            <button type="button" onclick="resetExecutiveForm()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-display font-bold text-proverde-300 transition-colors">
+              Enviar nova solicitação
+            </button>
+          </div>
+        </div>
+
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
   <!-- ==========================================================================
-       8. RODAPÉ INSTITUCIONAL COMPLETO COM A LOGO HORIZONTAL OFICIAL PROVERDE
+       8. RODAPÉ INSTITUCIONAL COMPLETO COM GRADIENTE INTEGRADO E LOGO IMARA
        ========================================================================== -->
-  <footer class="bg-obsidian-950 text-silver-200 pt-16 pb-10 border-t border-proverde-300/20 relative overflow-hidden">
-    <!-- Brilho Sutil de Fundo -->
-    <div class="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[680px] h-[220px] bg-proverde-500/10 blur-[120px] rounded-full"></div>
+  <footer class="bg-pv-footer text-silver-200 pt-16 pb-10 border-t border-proverde-300/25 relative overflow-hidden">
+    <div class="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[720px] h-[240px] bg-[#EEDB98]/12 blur-[130px] rounded-full"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
-      <!-- Topo: Logo Horizontal Completa Oficial (54px) + Newsletter ESG -->
-      <div class="grid lg:grid-cols-12 gap-10 pb-12 border-b border-white/10 items-center">
+      <div class="grid lg:grid-cols-12 gap-10 pb-12 border-b border-proverde-300/20 items-center">
         <div class="lg:col-span-6 space-y-4">
-          <!-- LOGO HORIZONTAL COMPLETA VETORIAL OFICIAL -->
-          <a href="#inicio" class="pv-brand-lockup inline-flex items-center gap-3.5 focus:outline-none">
-            <svg class="h-[54px] w-[54px] shrink-0 overflow-visible" viewBox="0 0 200 200" role="img" aria-label="Emblema Oficial ProVerde">
-              <use href="#proverde-emblem-3d"></use>
+          <a href="#inicio" class="pv-brand-lockup inline-flex items-center focus:outline-none">
+            <img
+              src="imara.png"
+              alt="IMARA — Nascida para ser forte. Feita para transformar."
+              class="h-14 sm:h-16 w-auto object-contain rounded-lg"
+              onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
+            />
+            <svg class="hidden h-14 sm:h-16 w-auto overflow-visible" viewBox="0 0 580 185" role="img" aria-label="IMARA — Nascida para ser forte. Feita para transformar.">
+              <use href="#imara-logo-complete"></use>
             </svg>
-            <div class="flex flex-col">
-              <span class="font-display text-[32px] font-bold tracking-[-0.035em] leading-none">
-                <span class="pv-wordmark-pro">Pro</span><span class="pv-wordmark-verde">Verde</span>
-              </span>
-              <span class="text-[10px] uppercase tracking-[0.22em] text-silver-400 font-semibold mt-1.5">
-                Planejamento Estratégico &amp; Identidade ESG
-              </span>
-            </div>
           </a>
 
-          <p class="text-sm text-silver-400 max-w-lg leading-relaxed">
+          <p class="text-sm text-silver-200/85 max-w-lg leading-relaxed">
             Transformando desafios de sustentabilidade em vantagens competitivas reais, revertendo cenários de escassez e liderando a transição corporativa para uma economia verde, ética e responsável.
           </p>
         </div>
 
-        <!-- Newsletter Executiva -->
         <div class="lg:col-span-6 pv-gradient-card-dark rounded-3xl p-6">
-          <p class="font-display font-bold text-white text-base">Boletim Executivo ProVerde · Normas &amp; Crédito Verde</p>
-          <p class="text-xs text-silver-400 mt-1 mb-4">Atualizações mensais diretas sobre GRI, SASB, ISSB (IFRS S1/S2) e linhas de financiamento sustentável.</p>
+          <p class="font-display font-bold text-white text-base">Boletim Executivo IMARA · Normas &amp; Crédito Verde</p>
+          <p class="text-xs text-silver-200/80 mt-1 mb-4">Atualizações mensais diretas sobre GRI, SASB, ISSB (IFRS S1/S2) e linhas de financiamento sustentável.</p>
           <form onsubmit="submitNewsletter(event)" class="flex flex-col sm:flex-row gap-2.5">
-            <input id="news-email" type="email" required placeholder="Seu e-mail corporativo" class="flex-1 px-4 py-3 rounded-full bg-obsidian-950 border border-white/15 text-sm text-white placeholder-silver-600 focus:outline-none focus:border-proverde-300" />
+            <input id="news-email" type="email" required placeholder="Seu e-mail corporativo" class="flex-1 px-4 py-3 rounded-full bg-black/25 border border-proverde-300/35 text-sm text-white placeholder-silver-400 focus:outline-none focus:border-proverde-300" />
             <button type="submit" class="btn-pv-primary px-6 py-3 text-xs sm:text-sm justify-center shrink-0">
               <span>Inscrever-se</span>
             </button>
@@ -1597,11 +1560,10 @@
         </div>
       </div>
 
-      <!-- Colunas de Navegação e Frameworks -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
         <div class="space-y-3">
-          <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest">A ProVerde</h4>
-          <ul class="space-y-2 text-silver-400">
+          <h4 class="font-display font-bold text-proverde-300 text-xs uppercase tracking-widest">A IMARA</h4>
+          <ul class="space-y-2 text-silver-200/85">
             <li><a href="#a-proverde" class="hover:text-proverde-300 transition-colors">Missão &amp; Visão Estratégica</a></li>
             <li><a href="#a-proverde" class="hover:text-proverde-300 transition-colors">Sustentabilidade Prática</a></li>
             <li><a href="#compromissos" class="hover:text-proverde-300 transition-colors">Diferenciais Hands-On</a></li>
@@ -1610,8 +1572,8 @@
         </div>
 
         <div class="space-y-3">
-          <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest">Soluções B2B</h4>
-          <ul class="space-y-2 text-silver-400">
+          <h4 class="font-display font-bold text-proverde-300 text-xs uppercase tracking-widest">Soluções B2B</h4>
+          <ul class="space-y-2 text-silver-200/85">
             <li><button type="button" onclick="openSolutionModal(0)" class="hover:text-proverde-300 transition-colors text-left">01. Diagnóstico Rápido &amp; Escassez</button></li>
             <li><button type="button" onclick="openSolutionModal(1)" class="hover:text-proverde-300 transition-colors text-left">02. Adequação Financeira &amp; Operacional</button></li>
             <li><button type="button" onclick="openSolutionModal(2)" class="hover:text-proverde-300 transition-colors text-left">03. Crédito Verde &amp; Investidores</button></li>
@@ -1620,19 +1582,19 @@
         </div>
 
         <div class="space-y-3">
-          <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest">Frameworks Atendidos</h4>
+          <h4 class="font-display font-bold text-proverde-300 text-xs uppercase tracking-widest">Frameworks Atendidos</h4>
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-xl bg-pine-900/70 border border-proverde-300/25 text-xs font-display font-bold text-proverde-300">GRI Standards</span>
-            <span class="px-3 py-1 rounded-xl bg-pine-900/70 border border-proverde-300/25 text-xs font-display font-bold text-proverde-300">SASB</span>
-            <span class="px-3 py-1 rounded-xl bg-pine-900/70 border border-proverde-300/25 text-xs font-display font-bold text-proverde-300">ISSB · IFRS S1/S2</span>
-            <span class="px-3 py-1 rounded-xl bg-pine-900/70 border border-proverde-300/25 text-xs font-display font-bold text-silver-200">GHG Protocol</span>
-            <span class="px-3 py-1 rounded-xl bg-pine-900/70 border border-proverde-300/25 text-xs font-display font-bold text-silver-200">ODS ONU</span>
+            <span class="px-3 py-1 rounded-xl bg-white/[0.07] border border-proverde-300/35 text-xs font-display font-bold text-proverde-300">GRI Standards</span>
+            <span class="px-3 py-1 rounded-xl bg-white/[0.07] border border-proverde-300/35 text-xs font-display font-bold text-proverde-300">SASB</span>
+            <span class="px-3 py-1 rounded-xl bg-white/[0.07] border border-proverde-300/35 text-xs font-display font-bold text-proverde-300">ISSB · IFRS S1/S2</span>
+            <span class="px-3 py-1 rounded-xl bg-white/[0.07] border border-proverde-300/35 text-xs font-display font-bold text-silver-100">GHG Protocol</span>
+            <span class="px-3 py-1 rounded-xl bg-white/[0.07] border border-proverde-300/35 text-xs font-display font-bold text-silver-100">ODS ONU</span>
           </div>
         </div>
 
         <div class="space-y-3">
-          <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest">Escritório Central</h4>
-          <p class="text-xs text-silver-400 leading-relaxed">
+          <h4 class="font-display font-bold text-proverde-300 text-xs uppercase tracking-widest">Escritório Central</h4>
+          <p class="text-xs text-silver-200/85 leading-relaxed">
             Av. Paulista, 1374 — Bela Vista<br />
             São Paulo · SP · Brasil<br />
             Atendimento nacional a médias e grandes empresas.
@@ -1644,24 +1606,25 @@
         </div>
       </div>
 
-      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver-600">
-        <p>© 2026 ProVerde Consultoria em Sustentabilidade &amp; Identidade ESG. Todos os direitos reservados.</p>
+      <div class="pt-8 border-t border-proverde-300/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver-400">
+        <p>© 2026 IMARA — Nascida para ser forte. Feita para transformar. Todos os direitos reservados.</p>
         <p>Zero Greenwashing · Governança Ética &amp; Impacto Positivo 360º</p>
       </div>
     </div>
   </footer>
 
-  <!-- ==========================================================================
-       MODAL EXECUTIVO DAS SOLUÇÕES (01 A 04) COM A LOGO HORIZONTAL OFICIAL
-       ========================================================================== -->
-  <div id="solution-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="sol-modal-title">
+  <!-- Modal Executivo das Soluções -->
+  <div id="solution-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#5D463C]/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="sol-modal-title">
     <div class="pv-gradient-card-dark rounded-[32px] max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-9 text-white relative">
-      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-        <div class="flex items-center gap-2.5">
-          <svg class="w-8 h-8 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#proverde-emblem-3d"></use></svg>
-          <span class="font-display text-lg font-bold">
-            <span class="pv-wordmark-pro">Pro</span><span class="pv-wordmark-verde">Verde</span>
-          </span>
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-proverde-300/20">
+        <div class="inline-block rounded-xl bg-[#5D463C] px-3 py-1.5 border border-[#EEDB98]/30">
+          <img
+            src="imara.png"
+            alt="IMARA"
+            class="h-9 w-auto object-contain rounded"
+            onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
+          />
+          <svg class="hidden h-9 w-auto" viewBox="0 0 580 185" aria-hidden="true"><use href="#imara-logo-complete"></use></svg>
         </div>
         <button type="button" onclick="closeSolutionModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Fechar modal">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1671,15 +1634,12 @@
     </div>
   </div>
 
-  <!-- Notificação Toast Elegante (Sem uso de alert) -->
+  <!-- Notificação Toast -->
   <div id="pv-toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 pv-gradient-card-dark px-5 py-3.5 rounded-2xl flex items-center gap-3 max-w-sm text-white">
-    <svg class="w-6 h-6 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#proverde-emblem-3d"></use></svg>
+    <svg class="w-6 h-6 shrink-0" viewBox="0 0 200 200" aria-hidden="true"><use href="#imara-emblem-mark"></use></svg>
     <span id="pv-toast-text" class="text-xs sm:text-sm font-medium text-silver-100"></span>
   </div>
 
- 
   <script src="script.js"></script>
-  
-
 </body>
 </html>
