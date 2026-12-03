@@ -234,172 +234,164 @@
   </div>
 
   <!-- Cabeçalho Principal com Gradiente Integrado à Logo IMARA -->
-  <header id="main-navbar" class="sticky top-0 z-40 bg-pv-navbar backdrop-blur-xl border-b border-proverde-300/25 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-[88px] flex items-center justify-between gap-4 relative">
+ <header id="main-navbar" class="sticky top-0 z-40 bg-pv-navbar backdrop-blur-xl border-b border-proverde-300/25 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-[88px] flex items-center justify-between gap-4 relative">
 
-      <a href="#inicio" class="pv-brand-lockup inline-flex items-center focus:outline-none group shrink-0" aria-label="IMARA — Página Inicial">
-        <img
-          src="imara.png"
-          alt="IMARA — Nascida para ser forte. Feita para transformar."
-          class="imara-logo-img h-12 sm:h-14 w-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
-          onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
-        />
-        <svg class="hidden h-12 sm:h-14 w-auto overflow-visible" viewBox="0 0 580 185" role="img" aria-label="IMARA — Nascida para ser forte. Feita para transformar.">
-          <use href="#imara-logo-complete"></use>
-        </svg>
+    <!-- Nova Logo PNG Transparente na Barra de Navegação -->
+    <a href="#inicio" class="pv-brand-lockup inline-flex items-center focus:outline-none group shrink-0 bg-transparent" aria-label="IMARA — Página Inicial">
+      <img
+        id="navbar-logo-png"
+        src="logo-navbar.png"
+        alt="IMARA — Consultoria em Sustentabilidade e Transformação ESG"
+        class="imara-nav-logo-png h-12 sm:h-[58px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+      />
+    </a>
+
+    <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2 relative py-2" aria-label="Navegação Principal">
+      <span id="nav-active-indicator" class="pointer-events-none absolute bottom-0 h-[2.5px] rounded-full bg-gradient-to-r from-[#9BA063] via-[#EEDB98] to-[#BFAA85] shadow-[0_0_12px_#EEDB98] opacity-100" style="left: 12px; width: 52px;"></span>
+
+      <a href="#inicio" data-nav-target="inicio" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-100 hover:text-proverde-300 transition-colors">
+        Início
       </a>
 
-      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2 relative py-2" aria-label="Navegação Principal">
-        <span id="nav-active-indicator" class="pointer-events-none absolute bottom-0 h-[2.5px] rounded-full bg-gradient-to-r from-[#9BA063] via-[#EEDB98] to-[#BFAA85] shadow-[0_0_12px_#EEDB98] opacity-100" style="left: 12px; width: 52px;"></span>
+      <a href="#a-proverde" data-nav-target="a-proverde" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors">
+        A IMARA
+      </a>
 
-        <a href="#inicio" data-nav-target="inicio" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-100 hover:text-proverde-300 transition-colors">
-          Início
-        </a>
+      <div class="mega-dropdown-trigger relative" id="solucoes-dropdown-wrap">
+        <button
+          type="button"
+          onclick="toggleMegaDropdown(event)"
+          data-nav-target="solucoes"
+          class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors inline-flex items-center gap-1.5 focus:outline-none"
+          aria-expanded="false"
+        >
+          <span>Soluções ESG</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-proverde-300 transition-transform duration-200"></i>
+        </button>
 
-        <a href="#a-proverde" data-nav-target="a-proverde" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors">
-          A IMARA
-        </a>
-
-        <div class="mega-dropdown-trigger relative" id="solucoes-dropdown-wrap">
-          <button
-            type="button"
-            onclick="toggleMegaDropdown(event)"
-            data-nav-target="solucoes"
-            class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors inline-flex items-center gap-1.5 focus:outline-none"
-            aria-expanded="false"
-          >
-            <span>Soluções ESG</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-proverde-300 transition-transform duration-200"></i>
-          </button>
-
-          <div class="mega-dropdown-panel absolute left-1/2 -translate-x-1/2 top-full pt-4 w-[680px] z-50">
-            <div class="pv-gradient-card-dark rounded-3xl p-6 backdrop-blur-2xl grid grid-cols-12 gap-5">
-              <div class="col-span-8 grid grid-cols-2 gap-3">
-                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(0)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
-                  <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-xs font-display font-extrabold text-proverde-300">01 · CRISE &amp; ESCASSEZ</span>
-                    <i data-lucide="zap" class="w-4 h-4 text-proverde-300"></i>
-                  </div>
-                  <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Diagnóstico Rápido ESG</p>
-                  <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Metodologia própria para reverter vulnerabilidades em 15 dias.</p>
-                </button>
-
-                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(1)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
-                  <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-xs font-display font-extrabold text-proverde-300">02 · HANDS-ON B2B</span>
-                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-proverde-300"></i>
-                  </div>
-                  <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Adequação Financeira &amp; Operacional</p>
-                  <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Projetos viáveis calibrados para médias e grandes empresas.</p>
-                </button>
-
-                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(2)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
-                  <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-xs font-display font-extrabold text-proverde-300">03 · CAPITAL VERDE</span>
-                    <i data-lucide="landmark" class="w-4 h-4 text-proverde-300"></i>
-                  </div>
-                  <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Desbloqueio de Crédito Verde</p>
-                  <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Dossiês e KPIs auditáveis exigidos por bancos e investidores.</p>
-                </button>
-
-                <button type="button" onclick="closeMegaDropdown(); openSolutionModal(3)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
-                  <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-xs font-display font-extrabold text-proverde-300">04 · COMPLIANCE</span>
-                    <i data-lucide="file-check-2" class="w-4 h-4 text-proverde-300"></i>
-                  </div>
-                  <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Frameworks GRI, SASB &amp; ISSB</p>
-                  <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Relatórios transparentes contra riscos de greenwashing.</p>
-                </button>
-              </div>
-
-              <div class="col-span-4 rounded-2xl p-4 bg-[#5D463C] border border-proverde-300/35 flex flex-col justify-between shadow-inner">
-                <div class="space-y-2.5">
-                  <img
-                    src="imara.png"
-                    alt="IMARA"
-                    class="h-9 w-auto object-contain rounded"
-                    onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
-                  />
-                  <svg class="hidden h-9 w-auto" viewBox="0 0 580 185" aria-hidden="true">
-                    <use href="#imara-logo-complete"></use>
-                  </svg>
-                  <p class="font-display font-bold text-sm text-white leading-snug">Descubra seu Índice de Resiliência ESG</p>
-                  <p class="text-[11px] text-silver-200/90 leading-relaxed">Simule em 60 segundos a prontidão da sua operação para regulação e linhas verdes.</p>
+        <div class="mega-dropdown-panel absolute left-1/2 -translate-x-1/2 top-full pt-4 w-[680px] z-50">
+          <div class="pv-gradient-card-dark rounded-3xl p-6 backdrop-blur-2xl grid grid-cols-12 gap-5">
+            <div class="col-span-8 grid grid-cols-2 gap-3">
+              <button type="button" onclick="closeMegaDropdown(); openSolutionModal(0)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-display font-extrabold text-proverde-300">01 · CRISE &amp; ESCASSEZ</span>
+                  <i data-lucide="zap" class="w-4 h-4 text-proverde-300"></i>
                 </div>
-                <a href="#simulador" onclick="closeMegaDropdown()" class="mt-3 inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#EEDB98] to-[#9BA063] text-[#17513A] font-display font-extrabold text-xs hover:brightness-105 transition-all">
-                  <span>Abrir Simulador</span>
-                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </a>
+                <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Diagnóstico Rápido ESG</p>
+                <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Metodologia própria para reverter vulnerabilidades em 15 dias.</p>
+              </button>
+
+              <button type="button" onclick="closeMegaDropdown(); openSolutionModal(1)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-display font-extrabold text-proverde-300">02 · HANDS-ON B2B</span>
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4 text-proverde-300"></i>
+                </div>
+                <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Adequação Financeira &amp; Operacional</p>
+                <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Projetos viáveis calibrados para médias e grandes empresas.</p>
+              </button>
+
+              <button type="button" onclick="closeMegaDropdown(); openSolutionModal(2)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-display font-extrabold text-proverde-300">03 · CAPITAL VERDE</span>
+                  <i data-lucide="landmark" class="w-4 h-4 text-proverde-300"></i>
+                </div>
+                <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Desbloqueio de Crédito Verde</p>
+                <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Dossiês e KPIs auditáveis exigidos por bancos e investidores.</p>
+              </button>
+
+              <button type="button" onclick="closeMegaDropdown(); openSolutionModal(3)" class="text-left p-3.5 rounded-2xl bg-white/[0.05] hover:bg-proverde-500/20 border border-proverde-300/15 hover:border-proverde-300/45 transition-all group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-display font-extrabold text-proverde-300">04 · COMPLIANCE</span>
+                  <i data-lucide="file-check-2" class="w-4 h-4 text-proverde-300"></i>
+                </div>
+                <p class="font-display font-bold text-xs text-white group-hover:text-proverde-200">Frameworks GRI, SASB &amp; ISSB</p>
+                <p class="text-[11px] text-silver-200/85 mt-1 leading-snug">Relatórios transparentes contra riscos de greenwashing.</p>
+              </button>
+            </div>
+
+            <div class="col-span-4 rounded-2xl p-4 bg-[#5D463C]/85 border border-proverde-300/35 flex flex-col justify-between shadow-inner">
+              <div class="space-y-2.5">
+                <img
+                  src="logo-navbar.png"
+                  alt="IMARA"
+                  class="imara-nav-logo-png h-11 w-auto object-contain"
+                />
+                <p class="font-display font-bold text-sm text-white leading-snug">Descubra seu Índice de Resiliência ESG</p>
+                <p class="text-[11px] text-silver-200/90 leading-relaxed">Simule em 60 segundos a prontidão da sua operação para regulação e linhas verdes.</p>
               </div>
+              <a href="#simulador" onclick="closeMegaDropdown()" class="mt-3 inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#EEDB98] to-[#9BA063] text-[#17513A] font-display font-extrabold text-xs hover:brightness-105 transition-all">
+                <span>Abrir Simulador</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
             </div>
           </div>
         </div>
-
-        <a href="#compromissos" data-nav-target="compromissos" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors">
-          Diferenciais E·S·G
-        </a>
-
-        <a href="#simulador" data-nav-target="simulador" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors inline-flex items-center gap-1.5">
-          <span>Simulador</span>
-          <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-white/10 text-proverde-300 border border-proverde-300/45">60s</span>
-        </a>
-
-        <a href="#contato" data-nav-target="contato" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors">
-          Contato
-        </a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <a href="#contato" class="hidden sm:inline-flex btn-pv-primary pl-5 pr-2 py-2 text-xs xl:text-sm">
-          <span>Diagnóstico Rápido</span>
-          <span class="arrow-orb">
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </span>
-        </a>
-
-        <button
-          type="button"
-          id="mobile-drawer-btn"
-          onclick="toggleMobileDrawer()"
-          class="lg:hidden p-2.5 rounded-2xl bg-pine-900/85 hover:bg-pine-800 text-white border border-proverde-300/35 transition-colors"
-          aria-label="Abrir menu principal"
-          aria-expanded="false"
-        >
-          <i data-lucide="menu" class="w-6 h-6 text-proverde-300"></i>
-        </button>
       </div>
+
+      <a href="#compromissos" data-nav-target="compromissos" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors">
+        Diferenciais E·S·G
+      </a>
+
+      <a href="#simulador" data-nav-target="simulador" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors inline-flex items-center gap-1.5">
+        <span>Simulador</span>
+        <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-white/10 text-proverde-300 border border-proverde-300/45">60s</span>
+      </a>
+
+      <a href="#contato" data-nav-target="contato" class="nav-item px-3.5 py-2 text-sm font-medium text-silver-200 hover:text-proverde-300 transition-colors">
+        Contato
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#contato" class="hidden sm:inline-flex btn-pv-primary pl-5 pr-2 py-2 text-xs xl:text-sm">
+        <span>Diagnóstico Rápido</span>
+        <span class="arrow-orb">
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-drawer-btn"
+        onclick="toggleMobileDrawer()"
+        class="lg:hidden p-2.5 rounded-2xl bg-pine-900/85 hover:bg-pine-800 text-white border border-proverde-300/35 transition-colors"
+        aria-label="Abrir menu principal"
+        aria-expanded="false"
+      >
+        <i data-lucide="menu" class="w-6 h-6 text-proverde-300"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu Mobile Responsivo com a Nova Logo PNG Transparente -->
+  <div id="mobile-drawer" class="hidden lg:hidden bg-pv-navbar backdrop-blur-2xl border-t border-proverde-300/25 px-4 pt-5 pb-7 space-y-3 shadow-2xl">
+    <div class="flex items-center justify-between pb-3 mb-2 border-b border-proverde-300/20">
+      <div class="flex items-center">
+        <img
+          src="logo-navbar.png"
+          alt="IMARA"
+          class="imara-nav-logo-png h-11 w-auto object-contain"
+        />
+      </div>
+      <span class="text-[11px] font-semibold text-proverde-300 px-2.5 py-1 rounded-full bg-pine-900 border border-proverde-300/30">Portal B2B</span>
     </div>
 
-    <!-- Menu Mobile Responsivo -->
-    <div id="mobile-drawer" class="hidden lg:hidden bg-[#5D463C] backdrop-blur-2xl border-t border-proverde-300/25 px-4 pt-5 pb-7 space-y-3 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 mb-2 border-b border-proverde-300/20">
-        <div class="flex items-center">
-          <img
-            src="imara.png"
-            alt="IMARA"
-            class="h-10 w-auto object-contain rounded"
-            onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='imara_2.png';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
-          />
-          <svg class="hidden h-10 w-auto" viewBox="0 0 580 185" aria-hidden="true"><use href="#imara-logo-complete"></use></svg>
-        </div>
-        <span class="text-[11px] font-semibold text-proverde-300 px-2.5 py-1 rounded-full bg-pine-900 border border-proverde-300/30">Portal B2B</span>
-      </div>
+    <a href="#inicio" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-white hover:bg-pine-900/70 font-medium">Início</a>
+    <a href="#a-proverde" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">A IMARA (Missão, Visão &amp; Valores)</a>
+    <a href="#solucoes" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">Soluções &amp; Metodologia Hands-On (01–04)</a>
+    <a href="#compromissos" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">Compromissos &amp; Diferenciais E·S·G</a>
+    <a href="#simulador" onclick="closeMobileDrawer()" class="block px-4 py-3 rounded-xl bg-pine-900/85 border border-proverde-300/40 text-proverde-300 font-display font-bold">Simulador Interativo de Maturidade ESG →</a>
+    <a href="#contato" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">Contato Executivo</a>
 
-      <a href="#inicio" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-white hover:bg-pine-900/70 font-medium">Início</a>
-      <a href="#a-proverde" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">A IMARA (Missão, Visão &amp; Valores)</a>
-      <a href="#solucoes" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">Soluções &amp; Metodologia Hands-On (01–04)</a>
-      <a href="#compromissos" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">Compromissos &amp; Diferenciais E·S·G</a>
-      <a href="#simulador" onclick="closeMobileDrawer()" class="block px-4 py-3 rounded-xl bg-pine-900/85 border border-proverde-300/40 text-proverde-300 font-display font-bold">Simulador Interativo de Maturidade ESG →</a>
-      <a href="#contato" onclick="closeMobileDrawer()" class="block px-4 py-2.5 rounded-xl text-silver-200 hover:bg-pine-900/70 font-medium">Contato Executivo</a>
-
-      <div class="pt-3">
-        <a href="#contato" onclick="closeMobileDrawer()" class="btn-pv-primary w-full justify-between pl-5 pr-2.5 py-3 text-sm">
-          <span>Solicitar Diagnóstico Rápido</span>
-          <span class="arrow-orb"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
-        </a>
-      </div>
+    <div class="pt-3">
+      <a href="#contato" onclick="closeMobileDrawer()" class="btn-pv-primary w-full justify-between pl-5 pr-2.5 py-3 text-sm">
+        <span>Solicitar Diagnóstico Rápido</span>
+        <span class="arrow-orb"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+      </a>
     </div>
-  </header>
+  </div>
+</header>
 
   <!-- ==========================================================================
        2. HERO FULL-SCREEN COM GRADIENTE ORGÂNICO REFINADO IMARA
@@ -1641,5 +1633,724 @@
   </div>
 
   <script src="script.js"></script>
+
+  <!-- ==========================================================================
+     ACESSIBILIDADE IMARA + WIDGET OFICIAL VLIBRAS (GOV.BR)
+     Cole este bloco imediatamente antes de </body>
+     ========================================================================== -->
+<style>
+  :root {
+    --vlibras-btn-focus-visible-outline: 2px solid #EEDB98;
+    --vlibras-btn-focus-visible-shadow: 0 0 12px 3px rgba(23, 81, 58, 0.85);
+    --vlibras-btn-hover-filter: brightness(1.12);
+  }
+
+  /* Modos Visuais de Acessibilidade (aplicados nas seções para não afetar elementos fixos) */
+  body.a11y-high-contrast > header,
+  body.a11y-high-contrast > section,
+  body.a11y-high-contrast > footer,
+  body.a11y-high-contrast > .bg-pv-topbar {
+    filter: contrast(1.28) saturate(1.1);
+  }
+
+  body.a11y-grayscale > header,
+  body.a11y-grayscale > section,
+  body.a11y-grayscale > footer,
+  body.a11y-grayscale > .bg-pv-topbar {
+    filter: grayscale(100%);
+  }
+
+  body.a11y-high-contrast.a11y-grayscale > header,
+  body.a11y-high-contrast.a11y-grayscale > section,
+  body.a11y-high-contrast.a11y-grayscale > footer,
+  body.a11y-high-contrast.a11y-grayscale > .bg-pv-topbar {
+    filter: grayscale(100%) contrast(1.3);
+  }
+
+  /* Destacar Links e Botões */
+  body.a11y-highlight-links a:not(.imara-a11y-ignore),
+  body.a11y-highlight-links button:not(.imara-a11y-ignore) {
+    outline: 2px solid #EEDB98 !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 4px rgba(23, 81, 58, 0.65) !important;
+    text-decoration: underline !important;
+  }
+
+  /* Fonte Legível e Espaçamento Ampliado (Leitura Facilitada / Dislexia) */
+  body.a11y-readable-font,
+  body.a11y-readable-font h1,
+  body.a11y-readable-font h2,
+  body.a11y-readable-font h3,
+  body.a11y-readable-font h4,
+  body.a11y-readable-font p,
+  body.a11y-readable-font span,
+  body.a11y-readable-font a,
+  body.a11y-readable-font li {
+    font-family: Verdana, Arial, system-ui, sans-serif !important;
+    letter-spacing: 0.035em !important;
+    word-spacing: 0.08em !important;
+    line-height: 1.65 !important;
+  }
+
+  /* Pausar Animações e Movimentos */
+  body.a11y-pause-motion *,
+  body.a11y-pause-motion *::before,
+  body.a11y-pause-motion *::after {
+    animation-play-state: paused !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Botão Flutuante de Acessibilidade IMARA */
+  #imara-a11y-root {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 9998;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  #imara-a11y-trigger {
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    border: 2px solid #EEDB98;
+    background: linear-gradient(135deg, #17513A 0%, #5D463C 100%);
+    color: #EEDB98;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 14px 32px rgba(23, 81, 58, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  }
+
+  #imara-a11y-trigger:hover {
+    transform: translateY(-2px) scale(1.04);
+    filter: brightness(1.08);
+    box-shadow: 0 18px 38px rgba(23, 81, 58, 0.65);
+  }
+
+  #imara-a11y-trigger:focus-visible {
+    outline: 3px solid #EEDB98;
+    outline-offset: 3px;
+  }
+
+  #imara-a11y-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #9BA063;
+    border: 2px solid #FAF4E6;
+    display: none;
+  }
+
+  #imara-a11y-badge.active {
+    display: block;
+  }
+
+  /* Painel de Acessibilidade */
+  #imara-a11y-panel {
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    width: min(340px, calc(100vw - 36px));
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    border-radius: 24px;
+    background: linear-gradient(160deg, #5D463C 0%, #274D3B 58%, #17513A 100%);
+    border: 1px solid rgba(238, 219, 152, 0.45);
+    box-shadow: 0 28px 60px rgba(20, 14, 11, 0.72);
+    padding: 18px;
+    color: #FAF5E9;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.97);
+    transform-origin: bottom left;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  }
+
+  #imara-a11y-panel.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .imara-a11y-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .imara-a11y-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(238, 219, 152, 0.22);
+    color: #FAF5E9;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .imara-a11y-btn:hover {
+    background: rgba(155, 160, 99, 0.28);
+    border-color: rgba(238, 219, 152, 0.55);
+  }
+
+  .imara-a11y-btn[aria-pressed="true"] {
+    background: linear-gradient(135deg, #EEDB98 0%, #9BA063 100%);
+    color: #17513A;
+    border-color: #FFFDF7;
+    font-weight: 800;
+  }
+
+  .imara-a11y-font-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(238, 219, 152, 0.22);
+    border-radius: 14px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+
+  .imara-a11y-step {
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: rgba(238, 219, 152, 0.16);
+    border: 1px solid rgba(238, 219, 152, 0.35);
+    color: #EEDB98;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .imara-a11y-step:hover {
+    background: #EEDB98;
+    color: #17513A;
+  }
+
+  /* Régua Guia de Leitura */
+  #imara-reading-guide {
+    position: fixed;
+    left: 0;
+    width: 100vw;
+    height: 36px;
+    pointer-events: none;
+    z-index: 9997;
+    background: rgba(238, 219, 152, 0.22);
+    border-top: 2px solid #EEDB98;
+    border-bottom: 2px solid #9BA063;
+    box-shadow: 0 0 0 9999px rgba(20, 14, 11, 0.32);
+    display: none;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  #imara-reading-guide.active {
+    display: block;
+  }
+</style>
+
+<!-- 1. Widget Oficial VLibras (Gov.br) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) {
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  }
+</script>
+
+<!-- 2. Régua Guia de Leitura -->
+<div id="imara-reading-guide" aria-hidden="true"></div>
+
+<!-- 3. Botão e Painel Flutuante de Acessibilidade IMARA -->
+<div id="imara-a11y-root">
+  <div
+    id="imara-a11y-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="imara-a11y-title"
+  >
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(238,219,152,0.2);">
+      <div>
+        <p id="imara-a11y-title" style="margin:0;font-size:14px;font-weight:800;color:#EEDB98;letter-spacing:0.02em;">
+          Acessibilidade IMARA
+        </p>
+        <p style="margin:2px 0 0;font-size:11px;color:#EDE2CE;">
+          Atalho rápido: <strong>Alt + A</strong>
+        </p>
+      </div>
+      <button
+        type="button"
+        id="imara-a11y-close"
+        class="imara-a11y-ignore"
+        aria-label="Fechar menu de acessibilidade"
+        style="width:30px;height:30px;border-radius:9999px;border:1px solid rgba(238,219,152,0.3);background:rgba(255,255,255,0.08);color:#FAF5E9;cursor:pointer;font-weight:700;"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Controle de Tamanho do Texto -->
+    <div class="imara-a11y-font-bar">
+      <button type="button" class="imara-a11y-step imara-a11y-ignore" onclick="imaraA11yFont(-10)" aria-label="Diminuir fonte">
+        A-
+      </button>
+      <span id="imara-a11y-font-label" style="font-size:12px;font-weight:700;color:#FAF5E9;">
+        Texto: 100%
+      </span>
+      <button type="button" class="imara-a11y-step imara-a11y-ignore" onclick="imaraA11yFont(10)" aria-label="Aumentar fonte">
+        A+
+      </button>
+    </div>
+
+    <!-- Recursos de Acessibilidade -->
+    <div class="imara-a11y-grid">
+      <button type="button" id="a11y-btn-contrast" class="imara-a11y-btn imara-a11y-ignore" aria-pressed="false" onclick="imaraToggleOption('contrast')">
+        <span style="font-size:15px;">◐</span>
+        <span>Alto Contraste</span>
+      </button>
+
+      <button type="button" id="a11y-btn-grayscale" class="imara-a11y-btn imara-a11y-ignore" aria-pressed="false" onclick="imaraToggleOption('grayscale')">
+        <span style="font-size:15px;">◑</span>
+        <span>Escala de Cinza</span>
+      </button>
+
+      <button type="button" id="a11y-btn-links" class="imara-a11y-btn imara-a11y-ignore" aria-pressed="false" onclick="imaraToggleOption('links')">
+        <span style="font-size:15px;">🔗</span>
+        <span>Destacar Links</span>
+      </button>
+
+      <button type="button" id="a11y-btn-readable" class="imara-a11y-btn imara-a11y-ignore" aria-pressed="false" onclick="imaraToggleOption('readable')">
+        <span style="font-size:15px;">Aa</span>
+        <span>Fonte Legível</span>
+      </button>
+
+      <button type="button" id="a11y-btn-guide" class="imara-a11y-btn imara-a11y-ignore" aria-pressed="false" onclick="imaraToggleOption('guide')">
+        <span style="font-size:15px;">━</span>
+        <span>Guia de Leitura</span>
+      </button>
+
+      <button type="button" id="a11y-btn-motion" class="imara-a11y-btn imara-a11y-ignore" aria-pressed="false" onclick="imaraToggleOption('motion')">
+        <span style="font-size:15px;">⏸</span>
+        <span>Pausar Animações</span>
+      </button>
+
+      <button type="button" id="a11y-btn-tts" class="imara-a11y-btn imara-a11y-ignore" aria-pressed="false" onclick="imaraToggleOption('tts')">
+        <span style="font-size:15px;">🔊</span>
+        <span>Ler ao Clicar</span>
+      </button>
+
+      <button type="button" class="imara-a11y-btn imara-a11y-ignore" onclick="imaraOpenVLibras()">
+        <span style="font-size:15px;">🤟</span>
+        <span>Abrir Libras</span>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="imara-a11y-ignore"
+      onclick="imaraResetA11y()"
+      style="margin-top:12px;width:100%;padding:9px 12px;border-radius:12px;border:1px solid rgba(191,170,133,0.45);background:rgba(0,0,0,0.24);color:#EEDB98;font-size:12px;font-weight:700;cursor:pointer;"
+    >
+      Restaurar Padrão Original
+    </button>
+  </div>
+
+  <button
+    type="button"
+    id="imara-a11y-trigger"
+    class="imara-a11y-ignore"
+    aria-label="Abrir opções de acessibilidade (Alt + A)"
+    aria-expanded="false"
+    aria-controls="imara-a11y-panel"
+    title="Acessibilidade (Alt + A)"
+  >
+    <span id="imara-a11y-badge" aria-hidden="true"></span>
+    <!-- Ícone Universal de Acessibilidade -->
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="4.5" r="2" />
+      <path d="M5 8.5h14" />
+      <path d="M12 8.5v5.5" />
+      <path d="M9 20l3-6 3 6" />
+    </svg>
+  </button>
+</div>
+
+<script>
+  (function () {
+    const STORAGE_KEY = 'imara_a11y_prefs_v1';
+    const defaultState = {
+      fontScale: 100,
+      contrast: false,
+      grayscale: false,
+      links: false,
+      readable: false,
+      guide: false,
+      motion: false,
+      tts: false
+    };
+
+    let state = Object.assign({}, defaultState);
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      state = Object.assign({}, defaultState, saved);
+    } catch (e) {}
+
+    const panel = document.getElementById('imara-a11y-panel');
+    const trigger = document.getElementById('imara-a11y-trigger');
+    const closeBtn = document.getElementById('imara-a11y-close');
+    const badge = document.getElementById('imara-a11y-badge');
+    const fontLabel = document.getElementById('imara-a11y-font-label');
+    const guideEl = document.getElementById('imara-reading-guide');
+
+    function saveAndRender() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+
+      document.documentElement.style.fontSize = state.fontScale + '%';
+      fontLabel.textContent = 'Texto: ' + state.fontScale + '%';
+
+      document.body.classList.toggle('a11y-high-contrast', state.contrast);
+      document.body.classList.toggle('high-contrast', state.contrast);
+      document.body.classList.toggle('a11y-grayscale', state.grayscale);
+      document.body.classList.toggle('a11y-highlight-links', state.links);
+      document.body.classList.toggle('a11y-readable-font', state.readable);
+      document.body.classList.toggle('a11y-pause-motion', state.motion);
+      guideEl.classList.toggle('active', state.guide);
+
+      const topContrastBtn = document.getElementById('contrast-toggle-btn');
+      if (topContrastBtn) {
+        topContrastBtn.setAttribute('aria-pressed', String(state.contrast));
+      }
+
+      const map = {
+        contrast: 'a11y-btn-contrast',
+        grayscale: 'a11y-btn-grayscale',
+        links: 'a11y-btn-links',
+        readable: 'a11y-btn-readable',
+        guide: 'a11y-btn-guide',
+        motion: 'a11y-btn-motion',
+        tts: 'a11y-btn-tts'
+      };
+
+      Object.keys(map).forEach(function (key) {
+        const btn = document.getElementById(map[key]);
+        if (btn) btn.setAttribute('aria-pressed', String(Boolean(state[key])));
+      });
+
+      const hasActive =
+        state.fontScale !== 100 ||
+        state.contrast ||
+        state.grayscale ||
+        state.links ||
+        state.readable ||
+        state.guide ||
+        state.motion ||
+        state.tts;
+
+      badge.classList.toggle('active', hasActive);
+
+      if (!state.tts && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function togglePanel(forceState) {
+      const willOpen = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+      panel.classList.toggle('open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    trigger.addEventListener('click', function () {
+      togglePanel();
+    });
+
+    closeBtn.addEventListener('click', function () {
+      togglePanel(false);
+    });
+
+    document.addEventListener('click', function (e) {
+      const root = document.getElementById('imara-a11y-root');
+      if (panel.classList.contains('open') && root && !root.contains(e.target)) {
+        togglePanel(false);
+      }
+
+      /* Leitura em Voz Alta (pt-BR) ao clicar em textos quando ativado */
+      if (state.tts && 'speechSynthesis' in window && root && !root.contains(e.target)) {
+        const target = e.target.closest('h1, h2, h3, h4, p, li, label, button, a');
+        if (target && target.innerText.trim()) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(target.innerText.trim());
+          utter.lang = 'pt-BR';
+          utter.rate = 1;
+          window.speechSynthesis.speak(utter);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('open')) {
+        togglePanel(false);
+        trigger.focus();
+      }
+      if (e.altKey && (e.key === 'a' || e.key === 'A')) {
+        e.preventDefault();
+        togglePanel();
+      }
+    });
+
+    document.addEventListener('mousemove', function (e) {
+      if (state.guide) {
+        guideEl.style.top = e.clientY + 'px';
+      }
+    });
+
+    window.imaraA11yFont = function (delta) {
+      state.fontScale = Math.min(130, Math.max(85, state.fontScale + delta));
+      saveAndRender();
+    };
+
+    window.imaraToggleOption = function (key) {
+      state[key] = !state[key];
+      saveAndRender();
+    };
+
+    window.imaraResetA11y = function () {
+      state = Object.assign({}, defaultState);
+      saveAndRender();
+    };
+
+    window.imaraOpenVLibras = function () {
+      togglePanel(false);
+      if (window.VLibrasWidget && window.VLibrasWidget.initBtn) {
+        window.VLibrasWidget.initBtn.click();
+        return;
+      }
+      const vwBtn = document.querySelector('[vw-access-button]');
+      if (vwBtn) vwBtn.click();
+    };
+
+    /* Sincroniza o botão "Contraste" já existente no topo da página */
+    window.toggleHighContrast = function () {
+      state.contrast = !state.contrast;
+      saveAndRender();
+    };
+
+    saveAndRender();
+  })();
+</script>
+<script>
+  (function initImaraNavbarPng() {
+    const CANDIDATE_FILES = [
+      'logo-navbar.png',
+      'WhatsApp Image 2026-12-01 at 16.26.52.png',
+      'WhatsApp Image 2026-12-01 at 16.26.52.jpeg'
+    ];
+
+    /* Gera o PNG transparente em alta definição caso o navegador bloqueie leitura local (file://) ou o arquivo ainda não esteja na pasta */
+    function renderEmbeddedTransparentPng() {
+      const c = document.createElement('canvas');
+      c.width = 520;
+      c.height = 484;
+      const ctx = c.getContext('2d');
+      ctx.scale(0.52, 0.52);
+
+      // 1. Crescente superior da lâmpada (#EAD993) em camada isolada
+      const bulbLayer = document.createElement('canvas');
+      bulbLayer.width = 1000;
+      bulbLayer.height = 930;
+      const bCtx = bulbLayer.getContext('2d');
+      bCtx.fillStyle = '#EAD993';
+      bCtx.beginPath();
+      bCtx.arc(485, 288, 270, 0, Math.PI * 2);
+      bCtx.fill();
+      bCtx.globalCompositeOperation = 'destination-out';
+      bCtx.beginPath();
+      bCtx.arc(512, 310, 250, 0, Math.PI * 2);
+      bCtx.fill();
+      ctx.drawImage(bulbLayer, 0, 0);
+
+      // 2. Reflexos internos azuis (#508AA8)
+      ctx.fillStyle = '#508AA8';
+      ctx.beginPath();
+      ctx.moveTo(384, 178);
+      ctx.bezierCurveTo(395, 182, 392, 198, 380, 212);
+      ctx.bezierCurveTo(334, 265, 316, 330, 312, 405);
+      ctx.bezierCurveTo(311, 422, 294, 424, 286, 408);
+      ctx.bezierCurveTo(250, 338, 256, 245, 340, 186);
+      ctx.bezierCurveTo(358, 174, 374, 174, 384, 178);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(398, 102);
+      ctx.bezierCurveTo(408, 100, 438, 132, 438, 144);
+      ctx.bezierCurveTo(438, 153, 426, 155, 404, 154);
+      ctx.bezierCurveTo(378, 153, 370, 149, 372, 138);
+      ctx.bezierCurveTo(375, 122, 388, 104, 398, 102);
+      ctx.closePath();
+      ctx.fill();
+
+      // 3. Base dupla cinza (#9A9A9A)
+      ctx.fillStyle = '#9A9A9A';
+      ctx.beginPath();
+      ctx.roundRect(350, 574, 300, 42, 21);
+      ctx.roundRect(387, 622, 226, 42, 21);
+      ctx.fill();
+
+      // 4. Folhas simétricas em oliva (#91985B) e verde-floresta (#115037)
+      [-1, 1].forEach(function (dir) {
+        ctx.save();
+        if (dir === 1) {
+          ctx.translate(1000, 0);
+          ctx.scale(-1, 1);
+        }
+
+        ctx.fillStyle = '#91985B';
+        ctx.beginPath();
+        ctx.moveTo(34, 525);
+        ctx.bezierCurveTo(175, 565, 330, 610, 412, 650);
+        ctx.bezierCurveTo(486, 686, 492, 795, 403, 902);
+        ctx.bezierCurveTo(215, 865, 105, 745, 34, 525);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#115037';
+        ctx.beginPath();
+        ctx.moveTo(34, 525);
+        ctx.bezierCurveTo(168, 590, 315, 655, 395, 705);
+        ctx.bezierCurveTo(458, 745, 456, 828, 403, 902);
+        ctx.bezierCurveTo(215, 865, 105, 745, 34, 525);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      });
+
+      return c.toDataURL('image/png');
+    }
+
+    /* Remove o fundo branco de imagens JPEG/PNG e recorta margens vazias, exportando PNG puro */
+    function convertImageToCleanPng(imgObj) {
+      const w = imgObj.naturalWidth;
+      const h = imgObj.naturalHeight;
+      const rawCanvas = document.createElement('canvas');
+      rawCanvas.width = w;
+      rawCanvas.height = h;
+      const ctx = rawCanvas.getContext('2d');
+      ctx.drawImage(imgObj, 0, 0);
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+
+      // Verifica se os cantos têm fundo branco sólido
+      const hasWhiteBg = d[3] > 200 && d[0] > 240 && d[1] > 240 && d[2] > 240;
+
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = (y * w + x) * 4;
+          let r = d[idx], g = d[idx + 1], b = d[idx + 2], a = d[idx + 3];
+
+          if (hasWhiteBg && a > 0) {
+            const dist = Math.hypot(255 - r, 255 - g, 255 - b);
+            if (dist < 18) {
+              a = 0;
+            } else if (dist < 56) {
+              const ratio = (dist - 18) / (56 - 18);
+              a = Math.round(255 * ratio);
+              // Remove halo esbranquiçado das bordas suavizadas
+              r = Math.max(0, Math.min(255, Math.round((r - (1 - ratio) * 255) / ratio)));
+              g = Math.max(0, Math.min(255, Math.round((g - (1 - ratio) * 255) / ratio)));
+              b = Math.max(0, Math.min(255, Math.round((b - (1 - ratio) * 255) / ratio)));
+            }
+            d[idx] = r;
+            d[idx + 1] = g;
+            d[idx + 2] = b;
+            d[idx + 3] = a;
+          }
+
+          if (a > 12) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+
+      if (maxX <= minX || maxY <= minY) return rawCanvas.toDataURL('image/png');
+
+      const pad = Math.round(Math.max(w, h) * 0.02);
+      const sx = Math.max(0, minX - pad);
+      const sy = Math.max(0, minY - pad);
+      const sw = Math.min(w - sx, maxX - minX + pad * 2);
+      const sh = Math.min(h - sy, maxY - minY + pad * 2);
+
+      const out = document.createElement('canvas');
+      out.width = sw;
+      out.height = sh;
+      out.getContext('2d').drawImage(rawCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+      return out.toDataURL('image/png');
+    }
+
+    function applyPngToTargets(pngDataUrl) {
+      document.querySelectorAll('.imara-nav-logo-png').forEach(function (el) {
+        el.src = pngDataUrl;
+      });
+    }
+
+    function tryLoadCandidate(index) {
+      if (index >= CANDIDATE_FILES.length) {
+        applyPngToTargets(renderEmbeddedTransparentPng());
+        return;
+      }
+      const probe = new Image();
+      probe.crossOrigin = 'anonymous';
+      probe.onload = function () {
+        try {
+          applyPngToTargets(convertImageToCleanPng(probe));
+        } catch (err) {
+          applyPngToTargets(renderEmbeddedTransparentPng());
+        }
+      };
+      probe.onerror = function () {
+        tryLoadCandidate(index + 1);
+      };
+      probe.src = CANDIDATE_FILES[index];
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        tryLoadCandidate(0);
+      });
+    } else {
+      tryLoadCandidate(0);
+    }
+  })();
+</script>
 </body>
 </html>

@@ -373,3 +373,18 @@ input[type="range"].pv-range::-moz-range-thumb {
     transform: none !important;
   }
 }
+/* Logo PNG transparente na Barra de Navegação (sem caixa nem fundo sólido) */
+.pv-brand-lockup {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.imara-nav-logo-png {
+  background: transparent !important;
+  border-radius: 0 !important;
+  /* Realce sutil para separar as folhas #115037 do fundo da navbar sem mudar a cor da barra */
+  filter:
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28))
+    drop-shadow(0 0 8px rgba(238, 219, 152, 0.22));
+}
